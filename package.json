@@ -1,0 +1,28 @@
+{
+  "name": "@intelligencenode/icons",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Duotone line icon set \u2014 155 icons, 96px grid, 3px stroke, two colour tokens.",
+  "main": "icons.jsx",
+  "style": "icons.css",
+  "sideEffects": false,
+  "files": [
+    "icons.jsx",
+    "icons.css",
+    "tokens.json",
+    "design-system.json",
+    "svg/"
+  ],
+  "keywords": [
+    "icons",
+    "design-system",
+    "svg",
+    "duotone"
+  ],
+  "designSystem": {
+    "manifest": "design-system.json",
+    "tokens": "tokens.json",
+    "assets": "svg/",
+    "docs": "README.md"
+  }
+}

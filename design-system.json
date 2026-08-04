@@ -1,0 +1,1622 @@
+{
+  "name": "@intelligencenode/icons",
+  "version": "2.0.0",
+  "description": "Duotone line icon set for Intelligence Node product surfaces. 155 icons on a 96px grid, 3px stroke, two colour tokens.",
+  "designSystem": {
+    "colors": {
+      "ink": {
+        "value": "#4D4F5C",
+        "role": "primary icon colour",
+        "binding": "currentColor",
+        "note": "Icons emit currentColor, so ink is inherited from CSS colour. Do not hardcode."
+      },
+      "accent": {
+        "value": "#FF6666",
+        "role": "semantic emphasis",
+        "binding": "var(--icon-accent, #FF6666)",
+        "note": "Marks the subject of the icon, not decoration. Set to currentColor for a monochrome variant."
+      }
+    },
+    "typography": null,
+    "geometry": {
+      "grid": 96,
+      "stroke": 3,
+      "accentRadius": 7.5,
+      "contentMargin": 2,
+      "linecap": "round",
+      "linejoin": "round"
+    },
+    "sizes": {
+      "sm": 48,
+      "md": 64,
+      "lg": 96,
+      "minimumSupported": 48
+    },
+    "darkMode": {
+      "ink": "#E8E9ED",
+      "accent": "#FF6666",
+      "rule": "Ink flips, accent does not. One CSS line: @media (prefers-color-scheme: dark){ .icon{color:#E8E9ED} }"
+    }
+  },
+  "constraints": [
+    "Do not render below 48px. A 3px stroke on a 96 grid becomes 0.75px at 24px and breaks up. A 24px tier requires optical redraw at 2px, not scaling.",
+    "153 of 166 source icons have expanded outlines rather than live strokes. Stroke weight can be increased but not decreased on those. 82 of 155 are fully parametric.",
+    "Never introduce a third colour. The set is strictly two tokens plus optional white knockouts.",
+    "Accent placement is semantic. Top-right is the most common position in this set."
+  ],
+  "usage": {
+    "react": "import { IconTruckClock } from './icons.jsx'; <IconTruckClock size={48} />",
+    "css": "link icons.css, then <span class=\"icon\"><svg>…</svg></span>",
+    "sprite": "<svg class=\"icon\"><use href=\"icon-sprite.svg#i-truck-clock\"/></svg>",
+    "monochrome": "accent=\"currentColor\" or --icon-accent: currentColor"
+  },
+  "categories": {
+    "Commerce & Retail": 25,
+    "Status & Markers": 19,
+    "Analytics": 17,
+    "Finance": 13,
+    "Actions & Navigation": 12,
+    "Logistics": 12,
+    "People & Support": 11,
+    "Media & Files": 10,
+    "Data": 9,
+    "Shapes & Layout": 9,
+    "Time": 6,
+    "Devices": 5,
+    "Illustrations": 4,
+    "Developer": 3
+  },
+  "iconCount": 155,
+  "icons": [
+    {
+      "slug": "arrows-exchange",
+      "category": "Actions & Navigation",
+      "tags": "arrows up down exchange return swap navigation",
+      "file": "svg/arrows-exchange.svg",
+      "component": "IconArrowsExchange",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 46
+    },
+    {
+      "slug": "arrows-throughput",
+      "category": "Actions & Navigation",
+      "tags": "arrows right throughput speed parallel navigation",
+      "file": "svg/arrows-throughput.svg",
+      "component": "IconArrowsThroughput",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 31
+    },
+    {
+      "slug": "browser-search",
+      "category": "Actions & Navigation",
+      "tags": "browser search window magnifier web query search",
+      "file": "svg/browser-search.svg",
+      "component": "IconBrowserSearch",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 175
+    },
+    {
+      "slug": "checklist",
+      "category": "Actions & Navigation",
+      "tags": "checklist list tasks options radio select tasks",
+      "file": "svg/checklist.svg",
+      "component": "IconChecklist",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 97
+    },
+    {
+      "slug": "click-action",
+      "category": "Actions & Navigation",
+      "tags": "click cursor pointer tap select mouse interaction",
+      "file": "svg/click-action.svg",
+      "component": "IconClickAction",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 3
+    },
+    {
+      "slug": "clipboard-audit",
+      "category": "Actions & Navigation",
+      "tags": "clipboard audit check search verify list tasks",
+      "file": "svg/clipboard-audit.svg",
+      "component": "IconClipboardAudit",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 154
+    },
+    {
+      "slug": "compass-dial",
+      "category": "Actions & Navigation",
+      "tags": "compass dial direction navigate gauge navigation",
+      "file": "svg/compass-dial.svg",
+      "component": "IconCompassDial",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 79
+    },
+    {
+      "slug": "plus-circle",
+      "category": "Actions & Navigation",
+      "tags": "plus add new create circle actions",
+      "file": "svg/plus-circle.svg",
+      "component": "IconPlusCircle",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 104
+    },
+    {
+      "slug": "refresh-circle",
+      "category": "Actions & Navigation",
+      "tags": "refresh reload circle sync rotate actions",
+      "file": "svg/refresh-circle.svg",
+      "component": "IconRefreshCircle",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 146
+    },
+    {
+      "slug": "refresh-cycle",
+      "category": "Actions & Navigation",
+      "tags": "refresh reload cycle sync rotate arrows actions",
+      "file": "svg/refresh-cycle.svg",
+      "component": "IconRefreshCycle",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 32
+    },
+    {
+      "slug": "search-list",
+      "category": "Actions & Navigation",
+      "tags": "search list magnifier find results query search",
+      "file": "svg/search-list.svg",
+      "component": "IconSearchList",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 149
+    },
+    {
+      "slug": "tools",
+      "category": "Actions & Navigation",
+      "tags": "tools wrench screwdriver repair fix settings maintenance",
+      "file": "svg/tools.svg",
+      "component": "IconTools",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 86
+    },
+    {
+      "slug": "analytics-growth",
+      "category": "Analytics",
+      "tags": "chart bars growth magnifier analyse trend analytics",
+      "file": "svg/analytics-growth.svg",
+      "component": "IconAnalyticsGrowth",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 11
+    },
+    {
+      "slug": "arrow-swoosh-up",
+      "category": "Analytics",
+      "tags": "arrow swoosh up growth curve rise analytics",
+      "file": "svg/arrow-swoosh-up.svg",
+      "component": "IconArrowSwooshUp",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 67
+    },
+    {
+      "slug": "bars-search",
+      "category": "Analytics",
+      "tags": "bars search magnifier chart analyse analytics",
+      "file": "svg/bars-search.svg",
+      "component": "IconBarsSearch",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 173
+    },
+    {
+      "slug": "candlestick-chart",
+      "category": "Analytics",
+      "tags": "candlestick chart stock price range analytics",
+      "file": "svg/candlestick-chart.svg",
+      "component": "IconCandlestickChart",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 148
+    },
+    {
+      "slug": "chart-approval",
+      "category": "Analytics",
+      "tags": "chart thumbs up approve positive rating analytics",
+      "file": "svg/chart-approval.svg",
+      "component": "IconChartApproval",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 133
+    },
+    {
+      "slug": "chart-arrow-up",
+      "category": "Analytics",
+      "tags": "chart arrow up growth increase trend analytics",
+      "file": "svg/chart-arrow-up.svg",
+      "component": "IconChartArrowUp",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 47
+    },
+    {
+      "slug": "chart-person",
+      "category": "Analytics",
+      "tags": "chart person user analytics audience analytics",
+      "file": "svg/chart-person.svg",
+      "component": "IconChartPerson",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 129
+    },
+    {
+      "slug": "dashboard-settings",
+      "category": "Analytics",
+      "tags": "dashboard report chart gear configure custom analytics",
+      "file": "svg/dashboard-settings.svg",
+      "component": "IconDashboardSettings",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 4
+    },
+    {
+      "slug": "growth-arrow",
+      "category": "Analytics",
+      "tags": "growth arrow zigzag increase up trend analytics",
+      "file": "svg/growth-arrow.svg",
+      "component": "IconGrowthArrow",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 65
+    },
+    {
+      "slug": "growth-arrow-bold",
+      "category": "Analytics",
+      "tags": "growth arrow zigzag increase up trend analytics",
+      "file": "svg/growth-arrow-bold.svg",
+      "component": "IconGrowthArrowBold",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 20
+    },
+    {
+      "slug": "growth-circle",
+      "category": "Analytics",
+      "tags": "growth arrow circle trend increase analytics",
+      "file": "svg/growth-circle.svg",
+      "component": "IconGrowthCircle",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 110
+    },
+    {
+      "slug": "presentation-chart",
+      "category": "Analytics",
+      "tags": "presentation chart board slide report analytics",
+      "file": "svg/presentation-chart.svg",
+      "component": "IconPresentationChart",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 163
+    },
+    {
+      "slug": "radar-insights",
+      "category": "Analytics",
+      "tags": "radar target insights detect discovery scan insights",
+      "file": "svg/radar-insights.svg",
+      "component": "IconRadarInsights",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 10
+    },
+    {
+      "slug": "radar-target",
+      "category": "Analytics",
+      "tags": "radar target spiral scan detect insights insights",
+      "file": "svg/radar-target.svg",
+      "component": "IconRadarTarget",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 184
+    },
+    {
+      "slug": "report-award",
+      "category": "Analytics",
+      "tags": "report award chart rosette certified analytics",
+      "file": "svg/report-award.svg",
+      "component": "IconReportAward",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 85
+    },
+    {
+      "slug": "stairs-chart",
+      "category": "Analytics",
+      "tags": "stairs steps chart progress tier analytics",
+      "file": "svg/stairs-chart.svg",
+      "component": "IconStairsChart",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 59
+    },
+    {
+      "slug": "star",
+      "category": "Analytics",
+      "tags": "star rating favourite review quality rating",
+      "file": "svg/star.svg",
+      "component": "IconStar",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 37
+    },
+    {
+      "slug": "armchair",
+      "category": "Commerce & Retail",
+      "tags": "armchair sofa chair furniture seat furniture",
+      "file": "svg/armchair.svg",
+      "component": "IconArmchair",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 28
+    },
+    {
+      "slug": "bag-compare",
+      "category": "Commerce & Retail",
+      "tags": "bags compare size price retail commerce",
+      "file": "svg/bag-compare.svg",
+      "component": "IconBagCompare",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 136
+    },
+    {
+      "slug": "balloon-lantern",
+      "category": "Commerce & Retail",
+      "tags": "balloon lantern decor party retail",
+      "file": "svg/balloon-lantern.svg",
+      "component": "IconBalloonLantern",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 29
+    },
+    {
+      "slug": "barcode-scan",
+      "category": "Commerce & Retail",
+      "tags": "barcode scan sku product label retail",
+      "file": "svg/barcode-scan.svg",
+      "component": "IconBarcodeScan",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 72
+    },
+    {
+      "slug": "bottles-cheers",
+      "category": "Commerce & Retail",
+      "tags": "bottles drinks cheers beverage alcohol beverage",
+      "file": "svg/bottles-cheers.svg",
+      "component": "IconBottlesCheers",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 87
+    },
+    {
+      "slug": "cart-packages",
+      "category": "Commerce & Retail",
+      "tags": "cart packages boxes shopping order commerce",
+      "file": "svg/cart-packages.svg",
+      "component": "IconCartPackages",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 160
+    },
+    {
+      "slug": "clothes-hanger",
+      "category": "Commerce & Retail",
+      "tags": "hanger clothes apparel fashion garment apparel",
+      "file": "svg/clothes-hanger.svg",
+      "component": "IconClothesHanger",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 26
+    },
+    {
+      "slug": "discount-badge",
+      "category": "Commerce & Retail",
+      "tags": "discount percent badge offer sale rosette commerce",
+      "file": "svg/discount-badge.svg",
+      "component": "IconDiscountBadge",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 48
+    },
+    {
+      "slug": "dollar-target",
+      "category": "Commerce & Retail",
+      "tags": "dollar target price crosshair goal money commerce",
+      "file": "svg/dollar-target.svg",
+      "component": "IconDollarTarget",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 21
+    },
+    {
+      "slug": "donut",
+      "category": "Commerce & Retail",
+      "tags": "donut doughnut food bakery sweet food",
+      "file": "svg/donut.svg",
+      "component": "IconDonut",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 27
+    },
+    {
+      "slug": "gift-box",
+      "category": "Commerce & Retail",
+      "tags": "gift box present ribbon offer commerce",
+      "file": "svg/gift-box.svg",
+      "component": "IconGiftBox",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 34
+    },
+    {
+      "slug": "price-tag",
+      "category": "Commerce & Retail",
+      "tags": "price tag label retail sale commerce",
+      "file": "svg/price-tag.svg",
+      "component": "IconPriceTag",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 19
+    },
+    {
+      "slug": "shopping-bag",
+      "category": "Commerce & Retail",
+      "tags": "bag shopping retail purchase commerce",
+      "file": "svg/shopping-bag.svg",
+      "component": "IconShoppingBag",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 23
+    },
+    {
+      "slug": "shopping-bag-handle",
+      "category": "Commerce & Retail",
+      "tags": "bag shopping retail handle purchase commerce",
+      "file": "svg/shopping-bag-handle.svg",
+      "component": "IconShoppingBagHandle",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 24
+    },
+    {
+      "slug": "shopping-cart",
+      "category": "Commerce & Retail",
+      "tags": "cart shopping basket trolley buy commerce",
+      "file": "svg/shopping-cart.svg",
+      "component": "IconShoppingCart",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 22
+    },
+    {
+      "slug": "shopping-cart-bold",
+      "category": "Commerce & Retail",
+      "tags": "cart shopping basket trolley buy commerce",
+      "file": "svg/shopping-cart-bold.svg",
+      "component": "IconShoppingCartBold",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 83
+    },
+    {
+      "slug": "storefront",
+      "category": "Commerce & Retail",
+      "tags": "store shop storefront awning market retail",
+      "file": "svg/storefront.svg",
+      "component": "IconStorefront",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 35
+    },
+    {
+      "slug": "storefront-outline",
+      "category": "Commerce & Retail",
+      "tags": "store shop storefront awning market retail",
+      "file": "svg/storefront-outline.svg",
+      "component": "IconStorefrontOutline",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 179
+    },
+    {
+      "slug": "t-shirt",
+      "category": "Commerce & Retail",
+      "tags": "tshirt shirt apparel clothing garment apparel",
+      "file": "svg/t-shirt.svg",
+      "component": "IconTShirt",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 165
+    },
+    {
+      "slug": "tag-arrow",
+      "category": "Commerce & Retail",
+      "tags": "tag arrow price direction label commerce",
+      "file": "svg/tag-arrow.svg",
+      "component": "IconTagArrow",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 114
+    },
+    {
+      "slug": "tag-bag-compare",
+      "category": "Commerce & Retail",
+      "tags": "tag bag compare price retail commerce",
+      "file": "svg/tag-bag-compare.svg",
+      "component": "IconTagBagCompare",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 135
+    },
+    {
+      "slug": "tag-compare",
+      "category": "Commerce & Retail",
+      "tags": "tags compare price difference two commerce",
+      "file": "svg/tag-compare.svg",
+      "component": "IconTagCompare",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 134
+    },
+    {
+      "slug": "tag-plain",
+      "category": "Commerce & Retail",
+      "tags": "tag label price plain retail commerce",
+      "file": "svg/tag-plain.svg",
+      "component": "IconTagPlain",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 144
+    },
+    {
+      "slug": "tag-price-up",
+      "category": "Commerce & Retail",
+      "tags": "tag price increase up arrow raise commerce",
+      "file": "svg/tag-price-up.svg",
+      "component": "IconTagPriceUp",
+      "minStroke": 4.5,
+      "parametric": false,
+      "sourceArtboard": 58
+    },
+    {
+      "slug": "trousers",
+      "category": "Commerce & Retail",
+      "tags": "trousers pants apparel clothing garment apparel",
+      "file": "svg/trousers.svg",
+      "component": "IconTrousers",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 167
+    },
+    {
+      "slug": "database-grey",
+      "category": "Data",
+      "tags": "database cylinder stack storage disk data",
+      "file": "svg/database-grey.svg",
+      "component": "IconDatabaseGrey",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 36
+    },
+    {
+      "slug": "database-nodes",
+      "category": "Data",
+      "tags": "database nodes distributed cluster storage data",
+      "file": "svg/database-nodes.svg",
+      "component": "IconDatabaseNodes",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 142
+    },
+    {
+      "slug": "database-stack",
+      "category": "Data",
+      "tags": "database cylinder stack storage disk data",
+      "file": "svg/database-stack.svg",
+      "component": "IconDatabaseStack",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 17
+    },
+    {
+      "slug": "database-sync",
+      "category": "Data",
+      "tags": "database server sync refresh storage stack data",
+      "file": "svg/database-sync.svg",
+      "component": "IconDatabaseSync",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 2
+    },
+    {
+      "slug": "database-transfer",
+      "category": "Data",
+      "tags": "database transfer arrows up down sync data",
+      "file": "svg/database-transfer.svg",
+      "component": "IconDatabaseTransfer",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 162
+    },
+    {
+      "slug": "global-coverage",
+      "category": "Data",
+      "tags": "globe world global coverage international matrix coverage",
+      "file": "svg/global-coverage.svg",
+      "component": "IconGlobalCoverage",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 9
+    },
+    {
+      "slug": "hexagon-nodes",
+      "category": "Data",
+      "tags": "hexagon nodes network structure mesh structure",
+      "file": "svg/hexagon-nodes.svg",
+      "component": "IconHexagonNodes",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 137
+    },
+    {
+      "slug": "hierarchy-tree",
+      "category": "Data",
+      "tags": "hierarchy tree nodes taxonomy structure structure",
+      "file": "svg/hierarchy-tree.svg",
+      "component": "IconHierarchyTree",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 77
+    },
+    {
+      "slug": "molecule-network",
+      "category": "Data",
+      "tags": "molecule network nodes connections graph structure",
+      "file": "svg/molecule-network.svg",
+      "component": "IconMoleculeNetwork",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 147
+    },
+    {
+      "slug": "api-braces",
+      "category": "Developer",
+      "tags": "api braces code developer integration json developer",
+      "file": "svg/api-braces.svg",
+      "component": "IconApiBraces",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 8
+    },
+    {
+      "slug": "code-gear-cycle",
+      "category": "Developer",
+      "tags": "code gear cycle devops build automate developer",
+      "file": "svg/code-gear-cycle.svg",
+      "component": "IconCodeGearCycle",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 121
+    },
+    {
+      "slug": "code-window",
+      "category": "Developer",
+      "tags": "code browser window developer terminal developer",
+      "file": "svg/code-window.svg",
+      "component": "IconCodeWindow",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 61
+    },
+    {
+      "slug": "keyboard",
+      "category": "Devices",
+      "tags": "keyboard typing input device keys devices",
+      "file": "svg/keyboard.svg",
+      "component": "IconKeyboard",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 66
+    },
+    {
+      "slug": "laptop",
+      "category": "Devices",
+      "tags": "laptop computer notebook screen device devices",
+      "file": "svg/laptop.svg",
+      "component": "IconLaptop",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 25
+    },
+    {
+      "slug": "laptop-dot",
+      "category": "Devices",
+      "tags": "laptop computer notebook device screen devices",
+      "file": "svg/laptop-dot.svg",
+      "component": "IconLaptopDot",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 124
+    },
+    {
+      "slug": "mobile-phone",
+      "category": "Devices",
+      "tags": "phone mobile smartphone device screen devices",
+      "file": "svg/mobile-phone.svg",
+      "component": "IconMobilePhone",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 176
+    },
+    {
+      "slug": "smartwatch",
+      "category": "Devices",
+      "tags": "smartwatch watch wearable device time devices",
+      "file": "svg/smartwatch.svg",
+      "component": "IconSmartwatch",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 166
+    },
+    {
+      "slug": "coins-dollar",
+      "category": "Finance",
+      "tags": "coins dollar money stack currency cash finance",
+      "file": "svg/coins-dollar.svg",
+      "component": "IconCoinsDollar",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 69
+    },
+    {
+      "slug": "coins-scan",
+      "category": "Finance",
+      "tags": "coins scan money detect price finance",
+      "file": "svg/coins-scan.svg",
+      "component": "IconCoinsScan",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 140
+    },
+    {
+      "slug": "coins-stack-dollar",
+      "category": "Finance",
+      "tags": "coins stack dollar money currency finance",
+      "file": "svg/coins-stack-dollar.svg",
+      "component": "IconCoinsStackDollar",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 119
+    },
+    {
+      "slug": "diamond",
+      "category": "Finance",
+      "tags": "diamond gem premium value luxury value",
+      "file": "svg/diamond.svg",
+      "component": "IconDiamond",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 51
+    },
+    {
+      "slug": "diamond-bold",
+      "category": "Finance",
+      "tags": "diamond gem premium value luxury value",
+      "file": "svg/diamond-bold.svg",
+      "component": "IconDiamondBold",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 128
+    },
+    {
+      "slug": "dollar-arrows-up",
+      "category": "Finance",
+      "tags": "dollar arrows up increase price rise finance",
+      "file": "svg/dollar-arrows-up.svg",
+      "component": "IconDollarArrowsUp",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 151
+    },
+    {
+      "slug": "dollar-badge",
+      "category": "Finance",
+      "tags": "dollar badge price money rosette finance",
+      "file": "svg/dollar-badge.svg",
+      "component": "IconDollarBadge",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 75
+    },
+    {
+      "slug": "dollar-circle-scan",
+      "category": "Finance",
+      "tags": "dollar circle scan price detect finance",
+      "file": "svg/dollar-circle-scan.svg",
+      "component": "IconDollarCircleScan",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 138
+    },
+    {
+      "slug": "dollar-cycle",
+      "category": "Finance",
+      "tags": "dollar cycle recurring subscription billing finance",
+      "file": "svg/dollar-cycle.svg",
+      "component": "IconDollarCycle",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 123
+    },
+    {
+      "slug": "dollar-exchange",
+      "category": "Finance",
+      "tags": "dollar exchange arrows swap transfer currency finance",
+      "file": "svg/dollar-exchange.svg",
+      "component": "IconDollarExchange",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 150
+    },
+    {
+      "slug": "dollar-growth",
+      "category": "Finance",
+      "tags": "dollar growth chart increase revenue finance",
+      "file": "svg/dollar-growth.svg",
+      "component": "IconDollarGrowth",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 155
+    },
+    {
+      "slug": "dollar-network",
+      "category": "Finance",
+      "tags": "dollar network distribution price spread finance",
+      "file": "svg/dollar-network.svg",
+      "component": "IconDollarNetwork",
+      "minStroke": 2.5,
+      "parametric": false,
+      "sourceArtboard": 161
+    },
+    {
+      "slug": "dollar-target-coral",
+      "category": "Finance",
+      "tags": "dollar target price crosshair goal finance",
+      "file": "svg/dollar-target-coral.svg",
+      "component": "IconDollarTargetCoral",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 117
+    },
+    {
+      "slug": "mockup-donut-chart",
+      "category": "Illustrations",
+      "tags": "mockup dark donut chart ring illustration",
+      "file": "svg/mockup-donut-chart.svg",
+      "component": "IconMockupDonutChart",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 101
+    },
+    {
+      "slug": "mockup-dots",
+      "category": "Illustrations",
+      "tags": "mockup dark dots scatter illustration",
+      "file": "svg/mockup-dots.svg",
+      "component": "IconMockupDots",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 103
+    },
+    {
+      "slug": "mockup-form",
+      "category": "Illustrations",
+      "tags": "mockup dark form fields lock illustration",
+      "file": "svg/mockup-form.svg",
+      "component": "IconMockupForm",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 102
+    },
+    {
+      "slug": "mockup-price-tag",
+      "category": "Illustrations",
+      "tags": "mockup dark price tag dollar illustration",
+      "file": "svg/mockup-price-tag.svg",
+      "component": "IconMockupPriceTag",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 100
+    },
+    {
+      "slug": "delivery-truck",
+      "category": "Logistics",
+      "tags": "truck delivery shipping van transport logistics",
+      "file": "svg/delivery-truck.svg",
+      "component": "IconDeliveryTruck",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 99
+    },
+    {
+      "slug": "dotted-journey",
+      "category": "Logistics",
+      "tags": "journey path dotted route customer flow journey",
+      "file": "svg/dotted-journey.svg",
+      "component": "IconDottedJourney",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 92
+    },
+    {
+      "slug": "free-shipping-box",
+      "category": "Logistics",
+      "tags": "free shipping box package offer delivery logistics",
+      "file": "svg/free-shipping-box.svg",
+      "component": "IconFreeShippingBox",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 157
+    },
+    {
+      "slug": "free-shipping-truck",
+      "category": "Logistics",
+      "tags": "free shipping truck delivery offer logistics",
+      "file": "svg/free-shipping-truck.svg",
+      "component": "IconFreeShippingTruck",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 159
+    },
+    {
+      "slug": "package-box",
+      "category": "Logistics",
+      "tags": "package box carton parcel shipping logistics",
+      "file": "svg/package-box.svg",
+      "component": "IconPackageBox",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 152
+    },
+    {
+      "slug": "package-clock",
+      "category": "Logistics",
+      "tags": "package clock delivery time tracking logistics",
+      "file": "svg/package-clock.svg",
+      "component": "IconPackageClock",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 158
+    },
+    {
+      "slug": "package-coral",
+      "category": "Logistics",
+      "tags": "package box parcel shipping carton logistics",
+      "file": "svg/package-coral.svg",
+      "component": "IconPackageCoral",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 71
+    },
+    {
+      "slug": "package-multi-scan",
+      "category": "Logistics",
+      "tags": "packages multiple scan boxes inventory logistics",
+      "file": "svg/package-multi-scan.svg",
+      "component": "IconPackageMultiScan",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 84
+    },
+    {
+      "slug": "package-plain",
+      "category": "Logistics",
+      "tags": "package box parcel carton shipping logistics",
+      "file": "svg/package-plain.svg",
+      "component": "IconPackagePlain",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 81
+    },
+    {
+      "slug": "package-scan",
+      "category": "Logistics",
+      "tags": "package scan box parcel track inventory logistics",
+      "file": "svg/package-scan.svg",
+      "component": "IconPackageScan",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 76
+    },
+    {
+      "slug": "package-search",
+      "category": "Logistics",
+      "tags": "package search box magnifier find inventory logistics",
+      "file": "svg/package-search.svg",
+      "component": "IconPackageSearch",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 139
+    },
+    {
+      "slug": "truck-clock",
+      "category": "Logistics",
+      "tags": "truck clock delivery time schedule shipping logistics",
+      "file": "svg/truck-clock.svg",
+      "component": "IconTruckClock",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 156
+    },
+    {
+      "slug": "book-open",
+      "category": "Media & Files",
+      "tags": "book open read catalogue pages content",
+      "file": "svg/book-open.svg",
+      "component": "IconBookOpen",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 44
+    },
+    {
+      "slug": "document",
+      "category": "Media & Files",
+      "tags": "document file page paper sheet files",
+      "file": "svg/document.svg",
+      "component": "IconDocument",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 41
+    },
+    {
+      "slug": "document-search",
+      "category": "Media & Files",
+      "tags": "document search magnifier find file files",
+      "file": "svg/document-search.svg",
+      "component": "IconDocumentSearch",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 174
+    },
+    {
+      "slug": "folder",
+      "category": "Media & Files",
+      "tags": "folder directory files archive files",
+      "file": "svg/folder.svg",
+      "component": "IconFolder",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 42
+    },
+    {
+      "slug": "image-frame",
+      "category": "Media & Files",
+      "tags": "image photo picture frame gallery media",
+      "file": "svg/image-frame.svg",
+      "component": "IconImageFrame",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 45
+    },
+    {
+      "slug": "image-product",
+      "category": "Media & Files",
+      "tags": "image product photo flower gallery media",
+      "file": "svg/image-product.svg",
+      "component": "IconImageProduct",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 143
+    },
+    {
+      "slug": "image-stack",
+      "category": "Media & Files",
+      "tags": "images stack photos gallery multiple media",
+      "file": "svg/image-stack.svg",
+      "component": "IconImageStack",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 108
+    },
+    {
+      "slug": "news-list",
+      "category": "Media & Files",
+      "tags": "news article list feed content content",
+      "file": "svg/news-list.svg",
+      "component": "IconNewsList",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 53
+    },
+    {
+      "slug": "play-button",
+      "category": "Media & Files",
+      "tags": "play video media start watch media",
+      "file": "svg/play-button.svg",
+      "component": "IconPlayButton",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 43
+    },
+    {
+      "slug": "play-chat",
+      "category": "Media & Files",
+      "tags": "play video chat bubble message watch media",
+      "file": "svg/play-chat.svg",
+      "component": "IconPlayChat",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 113
+    },
+    {
+      "slug": "briefcase",
+      "category": "People & Support",
+      "tags": "briefcase business case work portfolio business",
+      "file": "svg/briefcase.svg",
+      "component": "IconBriefcase",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 52
+    },
+    {
+      "slug": "chat-document",
+      "category": "People & Support",
+      "tags": "chat message comment document text bubble communication",
+      "file": "svg/chat-document.svg",
+      "component": "IconChatDocument",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 33
+    },
+    {
+      "slug": "handshake",
+      "category": "People & Support",
+      "tags": "handshake deal partner agreement trust partnership",
+      "file": "svg/handshake.svg",
+      "component": "IconHandshake",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 50
+    },
+    {
+      "slug": "head-profile",
+      "category": "People & Support",
+      "tags": "head profile face person silhouette people",
+      "file": "svg/head-profile.svg",
+      "component": "IconHeadProfile",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 64
+    },
+    {
+      "slug": "heartbeat",
+      "category": "People & Support",
+      "tags": "heart pulse heartbeat health vitals health",
+      "file": "svg/heartbeat.svg",
+      "component": "IconHeartbeat",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 88
+    },
+    {
+      "slug": "help-question",
+      "category": "People & Support",
+      "tags": "question help faq support unknown support",
+      "file": "svg/help-question.svg",
+      "component": "IconHelpQuestion",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 54
+    },
+    {
+      "slug": "hospital",
+      "category": "People & Support",
+      "tags": "hospital clinic medical building health places",
+      "file": "svg/hospital.svg",
+      "component": "IconHospital",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 106
+    },
+    {
+      "slug": "paper-plane",
+      "category": "People & Support",
+      "tags": "send paper plane message email share communication",
+      "file": "svg/paper-plane.svg",
+      "component": "IconPaperPlane",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 55
+    },
+    {
+      "slug": "support-headset",
+      "category": "People & Support",
+      "tags": "headset support service help agent call centre support",
+      "file": "svg/support-headset.svg",
+      "component": "IconSupportHeadset",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 5
+    },
+    {
+      "slug": "team-network",
+      "category": "People & Support",
+      "tags": "team people network group collaboration users people",
+      "file": "svg/team-network.svg",
+      "component": "IconTeamNetwork",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 6
+    },
+    {
+      "slug": "user-outline",
+      "category": "People & Support",
+      "tags": "user person profile account customer people",
+      "file": "svg/user-outline.svg",
+      "component": "IconUserOutline",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 132
+    },
+    {
+      "slug": "dot-connector",
+      "category": "Shapes & Layout",
+      "tags": "dots line connector pipeline flow divider abstract",
+      "file": "svg/dot-connector.svg",
+      "component": "IconDotConnector",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 30
+    },
+    {
+      "slug": "dot-matrix",
+      "category": "Shapes & Layout",
+      "tags": "dots matrix grid scatter data abstract",
+      "file": "svg/dot-matrix.svg",
+      "component": "IconDotMatrix",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 118
+    },
+    {
+      "slug": "dots-rosette",
+      "category": "Shapes & Layout",
+      "tags": "dots rosette circle pattern radial abstract",
+      "file": "svg/dots-rosette.svg",
+      "component": "IconDotsRosette",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 181
+    },
+    {
+      "slug": "duplicate-shape",
+      "category": "Shapes & Layout",
+      "tags": "duplicate copy clone square offset attributes",
+      "file": "svg/duplicate-shape.svg",
+      "component": "IconDuplicateShape",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 18
+    },
+    {
+      "slug": "grid-layout",
+      "category": "Shapes & Layout",
+      "tags": "grid layout matrix panels dashboard layout",
+      "file": "svg/grid-layout.svg",
+      "component": "IconGridLayout",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 57
+    },
+    {
+      "slug": "layers-stack",
+      "category": "Shapes & Layout",
+      "tags": "layers stack levels tiers depth layers",
+      "file": "svg/layers-stack.svg",
+      "component": "IconLayersStack",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 153
+    },
+    {
+      "slug": "shape-blocks",
+      "category": "Shapes & Layout",
+      "tags": "blocks shapes variants attributes tiles attributes",
+      "file": "svg/shape-blocks.svg",
+      "component": "IconShapeBlocks",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 145
+    },
+    {
+      "slug": "shapes-solid",
+      "category": "Shapes & Layout",
+      "tags": "shapes solid square diamond circle variants attributes",
+      "file": "svg/shapes-solid.svg",
+      "component": "IconShapesSolid",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 60
+    },
+    {
+      "slug": "shapes-variants",
+      "category": "Shapes & Layout",
+      "tags": "square circle cross triangle shapes variants match attributes",
+      "file": "svg/shapes-variants.svg",
+      "component": "IconShapesVariants",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 1
+    },
+    {
+      "slug": "ad-shield",
+      "category": "Status & Markers",
+      "tags": "ad advertising shield block protection marketing",
+      "file": "svg/ad-shield.svg",
+      "component": "IconAdShield",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 177
+    },
+    {
+      "slug": "badge-lhr",
+      "category": "Status & Markers",
+      "tags": "badge airport lhr london location code locations",
+      "file": "svg/badge-lhr.svg",
+      "component": "IconBadgeLhr",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 94
+    },
+    {
+      "slug": "badge-mum",
+      "category": "Status & Markers",
+      "tags": "badge airport mum mumbai location code locations",
+      "file": "svg/badge-mum.svg",
+      "component": "IconBadgeMum",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 96
+    },
+    {
+      "slug": "badge-sf",
+      "category": "Status & Markers",
+      "tags": "badge airport sf san francisco location code locations",
+      "file": "svg/badge-sf.svg",
+      "component": "IconBadgeSf",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 95
+    },
+    {
+      "slug": "bell",
+      "category": "Status & Markers",
+      "tags": "bell notification alert reminder ring notifications",
+      "file": "svg/bell.svg",
+      "component": "IconBell",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 115
+    },
+    {
+      "slug": "cricket",
+      "category": "Status & Markers",
+      "tags": "cricket ball stumps sport game sports",
+      "file": "svg/cricket.svg",
+      "component": "IconCricket",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 91
+    },
+    {
+      "slug": "flag",
+      "category": "Status & Markers",
+      "tags": "flag marker milestone country pin markers",
+      "file": "svg/flag.svg",
+      "component": "IconFlag",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 49
+    },
+    {
+      "slug": "heart",
+      "category": "Status & Markers",
+      "tags": "heart favourite like love wishlist favourites",
+      "file": "svg/heart.svg",
+      "component": "IconHeart",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 98
+    },
+    {
+      "slug": "lightbulb-dollar",
+      "category": "Status & Markers",
+      "tags": "lightbulb idea dollar value innovation ideas",
+      "file": "svg/lightbulb-dollar.svg",
+      "component": "IconLightbulbDollar",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 112
+    },
+    {
+      "slug": "lightning-bolt",
+      "category": "Status & Markers",
+      "tags": "lightning bolt fast speed power instant performance",
+      "file": "svg/lightning-bolt.svg",
+      "component": "IconLightningBolt",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 62
+    },
+    {
+      "slug": "megaphone",
+      "category": "Status & Markers",
+      "tags": "megaphone announce marketing promote loud marketing",
+      "file": "svg/megaphone.svg",
+      "component": "IconMegaphone",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 38
+    },
+    {
+      "slug": "multilingual",
+      "category": "Status & Markers",
+      "tags": "language multilingual translate chat localization localization",
+      "file": "svg/multilingual.svg",
+      "component": "IconMultilingual",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 12
+    },
+    {
+      "slug": "padlock-secure",
+      "category": "Status & Markers",
+      "tags": "padlock lock secure privacy protected security",
+      "file": "svg/padlock-secure.svg",
+      "component": "IconPadlockSecure",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 56
+    },
+    {
+      "slug": "podium-outline",
+      "category": "Status & Markers",
+      "tags": "podium steps rank tier position ranking",
+      "file": "svg/podium-outline.svg",
+      "component": "IconPodiumOutline",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 141
+    },
+    {
+      "slug": "podium-steps",
+      "category": "Status & Markers",
+      "tags": "podium steps rank winner tier ranking",
+      "file": "svg/podium-steps.svg",
+      "component": "IconPodiumSteps",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 90
+    },
+    {
+      "slug": "shield-check",
+      "category": "Status & Markers",
+      "tags": "shield check verified secure trust safe security",
+      "file": "svg/shield-check.svg",
+      "component": "IconShieldCheck",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 164
+    },
+    {
+      "slug": "target-rank-one",
+      "category": "Status & Markers",
+      "tags": "target rank one first crosshair position ranking",
+      "file": "svg/target-rank-one.svg",
+      "component": "IconTargetRankOne",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 70
+    },
+    {
+      "slug": "target-rank-two",
+      "category": "Status & Markers",
+      "tags": "target rank two second crosshair position ranking",
+      "file": "svg/target-rank-two.svg",
+      "component": "IconTargetRankTwo",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 78
+    },
+    {
+      "slug": "trophy",
+      "category": "Status & Markers",
+      "tags": "trophy award win achievement prize achievement",
+      "file": "svg/trophy.svg",
+      "component": "IconTrophy",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 63
+    },
+    {
+      "slug": "calendar-clock",
+      "category": "Time",
+      "tags": "calendar clock schedule date deadline time",
+      "file": "svg/calendar-clock.svg",
+      "component": "IconCalendarClock",
+      "minStroke": 4,
+      "parametric": false,
+      "sourceArtboard": 93
+    },
+    {
+      "slug": "clock-cycle",
+      "category": "Time",
+      "tags": "clock cycle recurring schedule repeat time",
+      "file": "svg/clock-cycle.svg",
+      "component": "IconClockCycle",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 122
+    },
+    {
+      "slug": "clock-face",
+      "category": "Time",
+      "tags": "clock face time dial smile time",
+      "file": "svg/clock-face.svg",
+      "component": "IconClockFace",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 89
+    },
+    {
+      "slug": "clock-ticks",
+      "category": "Time",
+      "tags": "clock time ticks dial schedule time",
+      "file": "svg/clock-ticks.svg",
+      "component": "IconClockTicks",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 105
+    },
+    {
+      "slug": "hourglass-dots",
+      "category": "Time",
+      "tags": "hourglass time waiting duration sand time",
+      "file": "svg/hourglass-dots.svg",
+      "component": "IconHourglassDots",
+      "minStroke": 3,
+      "parametric": false,
+      "sourceArtboard": 111
+    },
+    {
+      "slug": "realtime-clock",
+      "category": "Time",
+      "tags": "clock time realtime schedule frequency time historical data verified on-time check",
+      "file": "svg/realtime-clock.svg",
+      "component": "IconRealtimeClock",
+      "minStroke": 1,
+      "parametric": true,
+      "sourceArtboard": 7
+    }
+  ]
+}

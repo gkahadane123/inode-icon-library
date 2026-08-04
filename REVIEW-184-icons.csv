@@ -1,0 +1,185 @@
+page,slug,category,tags,status,paths,live_strokes,construction,dominant_ink,artboard,colours
+1,shapes-variants,Attributes,square circle cross triangle shapes variants match,keep,5,0,expanded,#000000,96x96,#000000 #FE7774
+2,database-sync,Data,database server sync refresh storage stack,keep,8,0,expanded,#000000,96x96,#000000 #FE7774
+3,click-action,Interaction,click cursor pointer tap select mouse,keep,7,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+4,dashboard-settings,Analytics,dashboard report chart gear configure custom,keep,6,3,has live strokes,#4D4F5C,96x96,#4D4F5C #FE7774
+5,support-headset,Support,headset support service help agent call centre,keep,5,1,has live strokes,#4D4F5C,96x96,#4D4F5C #FE7774
+6,team-network,People,team people network group collaboration users,keep,12,6,has live strokes,#4D4F5C,96x96,#4D4F5C #FE7774
+7,realtime-clock,Time,clock time realtime schedule frequency time historical data verified on-time check,"keep (replaced 2026-07-29 from realtime clock.svg, conformed to 3px)",7,6,has live strokes,#000000,96x96,#000000 #FE7774
+8,api-braces,Developer,api braces code developer integration json,keep,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+9,global-coverage,Coverage,globe world global coverage international matrix,keep,17,0,expanded,#000000,96x96,#000000 #FE7774
+10,radar-insights,Insights,radar target insights detect discovery scan,keep,6,0,expanded,#000000,96x96,#000000 #FE7774
+11,analytics-growth,Analytics,chart bars growth magnifier analyse trend,keep,12,3,has live strokes,#000000,96x96,#000000 #FF6562
+12,multilingual,Localization,language multilingual translate chat localization,keep,5,0,expanded,#4D4F5D,96x96,#4D4F5D #FF6562
+13,mockup-bar-chart,Illustration,mockup illustration chart purple,illustration,2,0,expanded,,96x96,#2A1531 #FE7774
+14,mockup-tiles,Illustration,mockup illustration tiles blue squares,illustration,3,0,expanded,,96x96,#394376 #FE7774
+15,mockup-code-window,Illustration,mockup illustration code browser purple,illustration,3,0,expanded,,96x96,#623858 #FE7774
+16,api-braces-bold,Developer,api braces code developer bold,duplicate-of-8,5,0,expanded,#000000,96x96,#000000 #FE7774
+17,database-stack,Data,database cylinder stack storage disk,keep,2,0,expanded,#000000,96x96,#000000 #FE7774
+18,duplicate-shape,Attributes,duplicate copy clone square offset,keep,2,0,expanded,#000000,96x96,#000000 #FF6666
+19,price-tag,Commerce,price tag label retail sale,keep,3,0,expanded,#000000,96x96,#000000 #FE7774
+20,growth-arrow-bold,Analytics,growth arrow zigzag increase up trend,keep,2,0,expanded,#000000,96x96,#000000 #FE7774
+21,dollar-target,Commerce,dollar target price crosshair goal money,keep,8,0,expanded,#000000,96x96,#000000 #FE7774
+22,shopping-cart,Commerce,cart shopping basket trolley buy,keep,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+23,shopping-bag,Commerce,bag shopping retail purchase,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+24,shopping-bag-handle,Commerce,bag shopping retail handle purchase,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+25,laptop,Devices,laptop computer notebook screen device,keep,4,0,expanded,#000000,96x96,#000000 #FE7774
+26,clothes-hanger,Apparel,hanger clothes apparel fashion garment,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+27,donut,Food,donut doughnut food bakery sweet,keep,9,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+28,armchair,Furniture,armchair sofa chair furniture seat,keep,4,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+29,balloon-lantern,Retail,balloon lantern decor party,keep,13,0,expanded,#000000,96x96,#000000 #FE7774
+30,dot-connector,Abstract,dots line connector pipeline flow divider,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+31,arrows-throughput,Navigation,arrows right throughput speed parallel,keep,9,0,expanded,#000000,96x96,#000000 #FE7774
+32,refresh-cycle,Actions,refresh reload cycle sync rotate arrows,keep,4,0,expanded,#000000,96x96,#000000 #FE7774
+33,chat-document,Communication,chat message comment document text bubble,keep,6,0,expanded,#000000,96x96,#000000 #FE7774
+34,gift-box,Commerce,gift box present ribbon offer,keep,7,0,expanded,#000000,96x96,#000000 #FE7774
+35,storefront,Retail,store shop storefront awning market,keep,9,0,expanded,#000000,96x96,#000000 #FE7774
+36,database-grey,Data,database cylinder stack storage disk,keep,4,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+37,star,Rating,star rating favourite review quality,keep,2,0,expanded,#000000,96x96,#000000 #FE7774
+38,megaphone,Marketing,megaphone announce marketing promote loud,keep,9,0,expanded,#000000,96x96,#000000 #FE7774
+39,laptop-2,Devices,laptop computer notebook device,duplicate-of-25,4,0,expanded,#000000,96x96,#000000 #FE7774
+40,laptop-3,Devices,laptop computer notebook device,duplicate-of-25,4,0,expanded,#000000,96x96,#000000 #FE7774
+41,document,Files,document file page paper sheet,keep,3,0,expanded,#4D4F5C,96x96,#000000 #4D4F5C #FE7774
+42,folder,Files,folder directory files archive,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+43,play-button,Media,play video media start watch,keep,2,0,expanded,#000000,96x96,#000000 #FE7774
+44,book-open,Content,book open read catalogue pages,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+45,image-frame,Media,image photo picture frame gallery,keep,4,0,expanded,#000000,96x96,#000000 #FE7774
+46,arrows-exchange,Navigation,arrows up down exchange return swap,keep,2,0,expanded,#000000,96x96,#000000 #FE7774
+47,chart-arrow-up,Analytics,chart arrow up growth increase trend,keep,3,0,expanded,#000000,96x96,#000000 #FE7774
+48,discount-badge,Commerce,discount percent badge offer sale rosette,keep,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+49,flag,Markers,flag marker milestone country pin,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+50,handshake,Partnership,handshake deal partner agreement trust,keep,9,0,expanded,#000000,96x96,#000000 #FE7774
+51,diamond,Value,diamond gem premium value luxury,keep,4,0,expanded,#000000,96x96,#000000 #FE7774
+52,briefcase,Business,briefcase business case work portfolio,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+53,news-list,Content,news article list feed content,keep,9,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+54,help-question,Support,question help faq support unknown,keep,3,0,expanded,#000000,96x96,#000000 #FE7774
+55,paper-plane,Communication,send paper plane message email share,keep,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+56,padlock-secure,Security,padlock lock secure privacy protected,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FF6666
+57,grid-layout,Layout,grid layout matrix panels dashboard,keep,11,0,expanded,#4D4F5C,96x96,#4D4F5C #FF6666
+58,tag-price-up,Commerce,tag price increase up arrow raise,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FF6666
+59,stairs-chart,Analytics,stairs steps chart progress tier,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774 #FFFFFF
+60,shapes-solid,Attributes,shapes solid square diamond circle variants,keep,4,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+61,code-window,Developer,code browser window developer terminal,keep,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+62,lightning-bolt,Performance,lightning bolt fast speed power instant,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+63,trophy,Achievement,trophy award win achievement prize,keep,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+64,head-profile,People,head profile face person silhouette,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+65,growth-arrow,Analytics,growth arrow zigzag increase up trend,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+66,keyboard,Devices,keyboard typing input device keys,keep,17,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+67,arrow-swoosh-up,Analytics,arrow swoosh up growth curve rise,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+68,calendar-clock-bold,Time,calendar clock schedule date deadline,duplicate-of-93,11,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+69,coins-dollar,Finance,coins dollar money stack currency cash,keep,9,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+70,target-rank-one,Ranking,target rank one first crosshair position,keep,9,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+71,package-coral,Logistics,package box parcel shipping carton,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+72,barcode-scan,Retail,barcode scan sku product label,keep,11,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+73,barcode-scan-grey,Retail,barcode scan sku product label,duplicate-of-72,17,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+74,barcode-scan-coral,Retail,barcode scan sku product label,duplicate-of-72,17,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+75,dollar-badge,Finance,dollar badge price money rosette,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+76,package-scan,Logistics,package scan box parcel track inventory,keep,6,0,expanded,#000000,96x96,#000000 #FE7774
+77,hierarchy-tree,Structure,hierarchy tree nodes taxonomy structure,keep,19,9,has live strokes,#4D4F5C,96x96,#4D4F5C #FE7774
+78,target-rank-two,Ranking,target rank two second crosshair position,keep,9,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+79,compass-dial,Navigation,compass dial direction navigate gauge,keep,12,8,has live strokes,#4D4F5C,96x96,#4D4F5C #FE7774
+80,weather-set,Illustration,weather snow sun leaf cloud seasons,illustration,33,0,expanded,,96x96,#000000 #4D4F5C #FE7774
+81,package-plain,Logistics,package box parcel carton shipping,keep,18,0,expanded,,96x96,#FE7774 #FFFFFF
+82,colour-swatch-grid,Illustration,colour swatch palette grid gold,illustration,25,0,expanded,,96x96,#C1A550 #CCBB88 #CEA741 #DAB955 #DBB746 #DDD899
+83,shopping-cart-bold,Commerce,cart shopping basket trolley buy,keep,5,0,expanded,#000000,96x96,#000000 #FE7774
+84,package-multi-scan,Logistics,packages multiple scan boxes inventory,keep,19,0,expanded,#000000,96x96,#000000 #FE7774
+85,report-award,Analytics,report award chart rosette certified,keep,8,5,has live strokes,#4D4F5C,96x96,#4D4F5C #FE7774
+86,tools,Maintenance,tools wrench screwdriver repair fix settings,keep,4,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+87,bottles-cheers,Beverage,bottles drinks cheers beverage alcohol,keep,15,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+88,heartbeat,Health,heart pulse heartbeat health vitals,keep,3,1,has live strokes,#000000,96x96,#000000 #FE7774
+89,clock-face,Time,clock face time dial smile,keep,10,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+90,podium-steps,Ranking,podium steps rank winner tier,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+91,cricket,Sports,cricket ball stumps sport game,keep,7,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+92,dotted-journey,Journey,journey path dotted route customer flow,keep,4,0,expanded,#4D4F5D,96x96,#4D4F5D #FE7774
+93,calendar-clock,Time,calendar clock schedule date deadline,keep,8,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+94,badge-lhr,Locations,badge airport lhr london location code,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774 #FFFFFF
+95,badge-sf,Locations,badge airport sf san francisco location code,keep,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774 #FFFFFF
+96,badge-mum,Locations,badge airport mum mumbai location code,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774 #FFFFFF
+97,checklist,Tasks,checklist list tasks options radio select,keep,9,0,expanded,#1D1D1B,96x96,#1D1D1B #FF6666
+98,heart,Favourites,heart favourite like love wishlist,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+99,delivery-truck,Logistics,truck delivery shipping van transport,keep,4,0,expanded,#000000,96x96,#000000 #FE7774
+100,mockup-price-tag,Illustration,mockup dark price tag dollar,keep,2,0,expanded,#000000,96x96,#000000 #FE7774
+101,mockup-donut-chart,Illustration,mockup dark donut chart ring,keep,4,0,expanded,#000000,96x96,#000000 #FF6666 #FFFFFF
+102,mockup-form,Illustration,mockup dark form fields lock,keep,9,0,expanded,#2A1631,96x96,#2A1631 #FE7774 #FFFFFF
+103,mockup-dots,Illustration,mockup dark dots scatter,keep,18,0,expanded,#000000,440.7x307.9,#000000 #606060 #FE7774 #FF6666 #FFFFFF
+104,plus-circle,Actions,plus add new create circle,keep,3,0,expanded,,96x96,#FE7774 #FFFFFF
+105,clock-ticks,Time,clock time ticks dial schedule,keep,7,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+106,hospital,Places,hospital clinic medical building health,keep,4,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+107,blank,Empty,blank empty unused,empty,0,0,expanded,,16x16,
+108,image-stack,Media,images stack photos gallery multiple,keep,5,0,expanded,#000000,96x96,#000000 #FF6666
+109,coins-dollar-2,Finance,coins dollar money stack currency,duplicate-of-69,9,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+110,growth-circle,Analytics,growth arrow circle trend increase,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+111,hourglass-dots,Time,hourglass time waiting duration sand,keep,11,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+112,lightbulb-dollar,Ideas,lightbulb idea dollar value innovation,keep,7,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+113,play-chat,Media,play video chat bubble message watch,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+114,tag-arrow,Commerce,tag arrow price direction label,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+115,bell,Notifications,bell notification alert reminder ring,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+116,shapes-variants-bold,Attributes,shapes square circle cross triangle variants,duplicate-of-1,6,0,expanded,#000000,96x96,#000000
+117,dollar-target-coral,Finance,dollar target price crosshair goal,keep,8,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+118,dot-matrix,Abstract,dots matrix grid scatter data,keep,12,0,expanded,,96x96,#FE7774 #FFFFFF
+119,coins-stack-dollar,Finance,coins stack dollar money currency,keep,7,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+120,duplicate-shape-grey,Attributes,duplicate copy clone square offset,duplicate-of-18,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FF6666
+121,code-gear-cycle,Developer,code gear cycle devops build automate,keep,8,0,expanded,#4D4F5C,96x96,#4D4F5C #FF6666
+122,clock-cycle,Time,clock cycle recurring schedule repeat,keep,11,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+123,dollar-cycle,Finance,dollar cycle recurring subscription billing,keep,7,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+124,laptop-dot,Devices,laptop computer notebook device screen,keep,4,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+125,mockup-dress,Illustration,mockup dress apparel product photo tags,illustration,115,50,has live strokes,,340x340,#000000 #623858 #849BE1 #FF6666 #FFE2DB
+126,mockup-ai-eye,Illustration,mockup ai eye vision machine learning,illustration,106,27,has live strokes,,340x340,#000000 #1D1D1B #302B21 #312D25 #847ABA #A9EBF2
+127,mockup-robot,Illustration,mockup robot automation bot assistant,illustration,204,0,expanded,,340x340,#000000 #263238 #455A64 #847ABA #E0E0E0 #E8505B
+128,diamond-bold,Value,diamond gem premium value luxury,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+129,chart-person,Analytics,chart person user analytics audience,keep,6,3,has live strokes,#1D1D1B,96x96,#000000 #1D1D1B #FE7774
+130,padlock-secure-2,Security,padlock lock secure privacy protected,duplicate-of-56,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FF6666
+131,mockup-tag-green,Illustration,mockup tag green dark,illustration,2,0,expanded,,96x96,#2C5E4A #FE7774
+132,user-outline,People,user person profile account customer,keep,3,0,expanded,#000000,96x96,#000000 #FF6666
+133,chart-approval,Analytics,chart thumbs up approve positive rating,keep,8,5,has live strokes,#4D4F5C,96x96,#4D4F5C #FF6562
+134,tag-compare,Commerce,tags compare price difference two,keep,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+135,tag-bag-compare,Commerce,tag bag compare price retail,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+136,bag-compare,Commerce,bags compare size price retail,keep,6,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+137,hexagon-nodes,Structure,hexagon nodes network structure mesh,keep,8,0,expanded,#4D4F5C,96x96,#4D4F5C #FD7474
+138,dollar-circle-scan,Finance,dollar circle scan price detect,keep,5,0,expanded,#000000,96x96,#000000 #FE7774
+139,package-search,Logistics,package search box magnifier find inventory,keep,8,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+140,coins-scan,Finance,coins scan money detect price,keep,10,0,expanded,#000000,96x96,#000000 #FE7774
+141,podium-outline,Ranking,podium steps rank tier position,keep,3,1,has live strokes,#4D4F5C,96x96,#4D4F5C #FE7774
+142,database-nodes,Data,database nodes distributed cluster storage,keep,11,0,expanded,#000000,96x96,#000000 #FE7774
+143,image-product,Media,image product photo flower gallery,keep,2,0,expanded,#485863,80x80,#485863
+144,tag-plain,Commerce,tag label price plain retail,keep,3,0,expanded,#485863,80x80,#485863
+145,shape-blocks,Attributes,blocks shapes variants attributes tiles,keep,6,0,expanded,#485863,80x80,#485863
+146,refresh-circle,Actions,refresh reload circle sync rotate,keep,14,0,expanded,#485863,80x80,#485863
+147,molecule-network,Structure,molecule network nodes connections graph,keep,9,4,has live strokes,#485863,80x80,#485863
+148,candlestick-chart,Analytics,candlestick chart stock price range,keep,4,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+149,search-list,Search,search list magnifier find results query,keep,8,0,expanded,#000000,96x96,#000000 #FF6666
+150,dollar-exchange,Finance,dollar exchange arrows swap transfer currency,keep,4,0,expanded,#000000,96x96,#000000 #FE7774
+151,dollar-arrows-up,Finance,dollar arrows up increase price rise,keep,6,0,expanded,#000000,96x96,#000000 #FE7774
+152,package-box,Logistics,package box carton parcel shipping,keep,4,0,expanded,#000000,96x96,#000000
+153,layers-stack,Layers,layers stack levels tiers depth,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C
+154,clipboard-audit,Tasks,clipboard audit check search verify list,keep,9,0,expanded,#000000,96x96,#000000 #FF6666
+155,dollar-growth,Finance,dollar growth chart increase revenue,keep,9,0,expanded,#000000,96x96,#000000 #FE7774
+156,truck-clock,Logistics,truck clock delivery time schedule shipping,keep,7,0,expanded,#000000,96x96,#000000
+157,free-shipping-box,Logistics,free shipping box package offer delivery,keep,9,0,expanded,#000000,96x96,#000000
+158,package-clock,Logistics,package clock delivery time tracking,keep,5,0,expanded,#000000,96x96,#000000
+159,free-shipping-truck,Logistics,free shipping truck delivery offer,keep,8,0,expanded,#000000,96x96,#000000
+160,cart-packages,Commerce,cart packages boxes shopping order,keep,3,0,expanded,#000000,96x96,#000000
+161,dollar-network,Finance,dollar network distribution price spread,keep,19,0,expanded,#000000,96x96,#000000 #4D4F5C #FD7474 #FFFFFF
+162,database-transfer,Data,database transfer arrows up down sync,keep,8,0,expanded,#000000,96x96,#000000 #FE7774 #FF6666
+163,presentation-chart,Analytics,presentation chart board slide report,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FD7474
+164,shield-check,Security,shield check verified secure trust safe,keep,11,0,expanded,#000000,96x96,#000000 #FFFFFF
+165,t-shirt,Apparel,tshirt shirt apparel clothing garment,keep,4,0,expanded,#000000,96x96,#000000 #FE7774
+166,smartwatch,Devices,smartwatch watch wearable device time,keep,9,0,expanded,#000000,96x96,#000000 #FE7774
+167,trousers,Apparel,trousers pants apparel clothing garment,keep,7,0,expanded,#000000,96x96,#000000 #FE7774
+168,star-blue,Illustration,star blue sparkle ai,illustration,13,0,expanded,,96x96,#000000 #688FF0
+169,dots-multicolour,Illustration,dots multicolour scatter palette,illustration,19,0,expanded,,96x96,#01AC47 #2A84FC #2A85FC #FE2D26 #FFBA01
+170,star-blue-solid,Illustration,star blue solid sparkle ai,illustration,5,0,expanded,,96x96,#688FF0
+171,dots-multicolour-2,Illustration,dots multicolour scatter palette,illustration,22,0,expanded,,96x96,#01AC47 #2A84FC #2A85FC #71AEFD #FE2D26 #FFBA01
+172,dots-multicolour-3,Illustration,dots multicolour scatter palette,illustration,19,0,expanded,,96x96,#01AC47 #2A85FC #FE2D26 #FFBA01
+173,bars-search,Analytics,bars search magnifier chart analyse,keep,7,0,expanded,#000000,96x96,#000000 #FF6666
+174,document-search,Files,document search magnifier find file,keep,2,0,expanded,#000000,96x96,#000000 #FF6666
+175,browser-search,Search,browser search window magnifier web query,keep,8,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774 #FF6666
+176,mobile-phone,Devices,phone mobile smartphone device screen,keep,3,0,expanded,#4D4F5C,96x96,#4D4F5C #FF6666
+177,ad-shield,Marketing,ad advertising shield block protection,keep,7,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+178,code-window-2,Developer,code browser window developer terminal,duplicate-of-61,5,0,expanded,#4D4F5C,96x96,#4D4F5C #FE7774
+179,storefront-outline,Retail,store shop storefront awning market,keep,2,0,expanded,#4D4F5C,96x96,#4D4F5C #FF6666
+180,mockup-storefront-cyan,Illustration,mockup storefront cyan shop,illustration,3,0,expanded,,96x96,#06C0E0 #B1E5EB #FF6666
+181,dots-rosette,Abstract,dots rosette circle pattern radial,keep,9,0,expanded,#000000,96x96,#000000 #FF6666
+182,dots-rosette-cyan,Illustration,dots rosette cyan pattern radial,illustration,12,0,expanded,,96x96,#06C0E0 #B1E5EB #FE7774
+183,dots-grid-grey,Illustration,dots grid grey scatter pattern,illustration,33,0,expanded,,96x96,#000000 #FF6666
+184,radar-target,Insights,radar target spiral scan detect insights,keep,6,0,expanded,#000000,96x96,#000000 #FE7774
