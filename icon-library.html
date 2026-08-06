@@ -168,6 +168,28 @@ textarea.imp-ta:focus{border-color:var(--ink)}
   background:rgba(255,102,102,.22);cursor:pointer;transition:transform .1s}
 .cand:hover{transform:scale(1.35)}
 .cand.rec{box-shadow:0 0 0 3px rgba(255,102,102,.22)}
+/* ---- per-part recolour editor ---- */
+.recolor{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:2px 0 12px;background:var(--panel)}
+.rc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink-3)}
+.rc-mode{font:600 11px/1 inherit;padding:5px 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink-2);white-space:nowrap}
+.rc-mode:hover{border-color:var(--ink-3)}
+.rc-mode.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rc-hint{font-size:11.5px;line-height:1.55;color:var(--ink-3);margin:9px 0 0}
+.rc-hint b{color:var(--ink-2)}
+.rc-link{color:var(--accent);font-weight:600;text-decoration:underline}
+.rc-ctrl{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rc-lbl{font:600 11px/1 var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+.sw{position:relative;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);padding:0;overflow:hidden;cursor:pointer;transition:box-shadow .12s,transform .1s}
+.sw:hover{transform:scale(1.08)}
+.sw.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.sw.ink{background:#4D4F5C}
+.sw.acc{background:var(--accent)}
+.sw.cus{background:conic-gradient(from 90deg,#ff4d4d,#ffd24d,#4dff88,#4dd2ff,#b34dff,#ff4d4d)}
+.sw.cus input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.rc-link#impApplyAll{margin-left:auto;text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--ink-2)}
+.rc-link#impApplyAll:hover{border-color:var(--ink-3)}
+body[data-bg=dark] .recolor,body[data-bg=dark] .rc-mode{background:#22242C;border-color:#33363F}
+body[data-bg=dark] .sw.ink{background:#C8CAD2}
 .score{display:flex;align-items:center;gap:10px;margin:12px 0 8px}
 .score b{font-size:24px;font-weight:680;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .score .bar{flex:1;height:5px;border-radius:3px;background:var(--line-2);overflow:hidden}
@@ -639,7 +661,11 @@ const srcIconifySVG = id => fetch(`https://api.iconify.design/${id.replace(':','
 
 async function srcFlaticonSearch(q){
   if(!IMP.proxy) throw new Error('NOPROXY');
-  const r = await fetch(`${IMP.proxy}/flaticon/search?q=${encodeURIComponent(q)}&limit=40&shape=outline&color=black`);
+  if(location.protocol==='https:' && IMP.proxy.startsWith('http:'))
+    throw new Error('MIXED');   // an https page cannot call an http://localhost proxy
+  let r;
+  try{ r = await fetch(`${IMP.proxy}/flaticon/search?q=${encodeURIComponent(q)}&limit=40&shape=outline&color=black`); }
+  catch(e){ throw new Error('UNREACHABLE'); }
   const txt = await r.text();
   if(!r.ok) throw new Error('Flaticon search failed: '+txt.slice(0,180));
   let j; try{ j = JSON.parse(txt); }catch(e){ throw new Error('Flaticon returned non-JSON'); }
@@ -659,10 +685,13 @@ async function srcFlaticonSVG(id){
 /* ---------- the conform pipeline ---------- */
 function conform(svgText, opt={}){
   const margin = opt.margin ?? 2;
-  const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
-  if(doc.querySelector('parsererror')) throw new Error('That is not valid SVG.');
-  const src = doc.querySelector('svg');
-  if(!src) throw new Error('No <svg> element found.');
+  // Parse via the HTML parser (foreign-content rules keep viewBox etc. correctly cased) rather
+  // than DOMParser+importNode — the latter yields SVG nodes some engines never lay out, so
+  // getBBox() reads 0 and every import fails with "could not measure".
+  const box = document.createElement('div');
+  box.innerHTML = String(svgText).trim();
+  const src = box.querySelector('svg');
+  if(!src) throw new Error('That is not valid SVG — no <svg> element found.');
   if(src.querySelector('image')) throw new Error('That SVG embeds a bitmap - trace it instead.');
 
   const holder = document.createElement('div');
@@ -672,20 +701,31 @@ function conform(svgText, opt={}){
   const vb = (src.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
   if(vb.length===4 && vb.every(n=>isFinite(n))) probe.setAttribute('viewBox', vb.join(' '));
   const g = document.createElementNS('http://www.w3.org/2000/svg','g');
-  Array.from(src.childNodes).forEach(n=>{ if(n.nodeType===1) g.appendChild(document.importNode(n,true)); });
+  while(src.firstChild){ const n=src.firstChild; if(n.nodeType===1) g.appendChild(n); else src.removeChild(n); }
   probe.appendChild(g); holder.appendChild(probe); document.body.appendChild(holder);
 
   const SHAPES = ['path','circle','rect','ellipse','line','polyline','polygon'];
   const els = Array.from(g.querySelectorAll('*')).filter(e=>SHAPES.includes(e.tagName.toLowerCase()));
-  let stroked=0, filled=0; const widths=new Set();
+  // paint attrs we control ourselves; transform is baked into a matrix so nested groups survive
+  const PAINT_ATTRS = ['fill','stroke','stroke-width','style','class','opacity','fill-opacity',
+    'stroke-opacity','stroke-linecap','stroke-linejoin','stroke-miterlimit','stroke-dasharray','id','transform'];
+  const clear = v => v==='none' || v==='transparent' || /rgba?\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)/.test(v||'');
+  const gCTM = g.getScreenCTM();
+  let stroked=0, filled=0; const widths=new Set(); const parts=[];
   els.forEach(e=>{
     const cs = getComputedStyle(e);
-    const sAttr = e.getAttribute('stroke') || cs.stroke;
-    const fAttr = e.getAttribute('fill')   || cs.fill;
-    const hasS = sAttr && sAttr!=='none' && sAttr!=='transparent';
-    const hasF = fAttr && fAttr!=='none' && fAttr!=='transparent';
+    const hasS = !clear(e.getAttribute('stroke') || cs.stroke);
+    const hasF = !clear(e.getAttribute('fill')   || cs.fill);
     if(hasS){ stroked++; const w=parseFloat(e.getAttribute('stroke-width')||cs.strokeWidth); if(w>0) widths.add(+w.toFixed(2)); }
     if(hasF) filled++;
+    // keep geometry, drop the source's own paint — each part gets a colour role instead
+    const attrs={};
+    Array.from(e.attributes).forEach(a=>{ if(!PAINT_ATTRS.includes(a.name)) attrs[a.name]=a.value; });
+    // bake the full ancestor+self transform (relative to g) so flattening never shifts a shape
+    let m=null; try{ const ec=e.getScreenCTM(); if(gCTM&&ec) m=gCTM.inverse().multiply(ec); }catch(err){}
+    if(m && !(m.a===1&&m.b===0&&m.c===0&&m.d===1&&m.e===0&&m.f===0))
+      attrs.transform = `matrix(${[m.a,m.b,m.c,m.d,m.e,m.f].map(n=>+n.toFixed(4)).join(' ')})`;
+    parts.push({ tag:e.tagName.toLowerCase(), attrs, paint:(hasS && !hasF) ? 'line' : 'fill', role:'ink' });
   });
 
   let bb=null; try{ bb = g.getBBox(); }catch(e){}
@@ -714,16 +754,9 @@ function conform(svgText, opt={}){
   push(toGrid(bb.x+bb.width, bb.y+bb.height), false, 'bottom-right');
   push(toGrid(bb.x, bb.y+bb.height), false, 'bottom-left');
   push(toGrid(bb.x+bb.width, bb.y+bb.height/2), false, 'centre-right');
-
-  // strip source paint so the group governs colour
-  Array.from(g.querySelectorAll('*')).forEach(e=>{
-    ['fill','stroke','stroke-width','style','class','opacity','fill-opacity','stroke-opacity',
-     'stroke-linecap','stroke-linejoin','stroke-miterlimit','stroke-dasharray'].forEach(a=>e.removeAttribute(a));
-  });
-  const innerSVG = g.innerHTML;
   holder.remove();
 
-  return {inner:innerSVG, s:+s.toFixed(5), tx:+tx.toFixed(3), ty:+ty.toFixed(3), mode,
+  return {parts, s:+s.toFixed(5), tx:+tx.toFixed(3), ty:+ty.toFixed(3), mode,
           els:els.length, widths:widths.size, ar:+(bb.width/bb.height).toFixed(3),
           margin, dots:[], cands:cands.slice(0,9)};
 }
@@ -738,18 +771,35 @@ function styleScore(c){
   else why.push([0,'0','aspect ratio '+c.ar+' - will look off-balance in a square cell']);
   if(c.els<=12){ s+=15; why.push([1,'+15',c.els+' shapes, in line with your median of 6']); }
   else why.push([0,'0',c.els+' shapes - busier than anything in your set']);
-  if(c.dots.length){ s+=10; why.push([1,'+10','accent dot placed']); }
-  else why.push([0,'0','no accent dot - reads as plain line art, not your style']);
+  const hasAccent = c.dots.length || (c.parts && c.parts.some(p=>p.role==='accent'));
+  if(hasAccent){ s+=10; why.push([1,'+10','accent applied — reads as your duotone style']); }
+  else why.push([0,'0','no accent yet — recolour a part or drop an accent dot to match your set']);
   return {score:s, why};
 }
 
+const partColor = (role, ink, acc) =>
+  role==='accent' ? acc : (typeof role==='string' && role[0]==='#' ? role : ink);
 function rawSVG(c, opt={}){
   const W = opt.w ?? state.w, size = opt.size ?? 96;
   const ink = opt.ink ?? inkOf(), acc = opt.accent ?? accOf();
-  const gAttrs = c.mode==='filled' ? `fill="${ink}" stroke="none"` : `fill="none" stroke="${ink}" stroke-width="${+(W/c.s).toFixed(3)}"`;
-  const dots = c.dots.map(d=>`<circle cx="${d.x}" cy="${d.y}" r="${d.r||DOT_R}" fill="${acc}"/>`).join('');
+  const sw = +(W/c.s).toFixed(3);           // stroke width in source space -> W after the scale()
+  const editor = opt.editor, sel = opt.sel; // preview-only: click targets + dim non-selected
+  let body;
+  if(c.parts){                              // per-part colour model
+    body = c.parts.map((p,i)=>{
+      const col = partColor(p.role, ink, acc);
+      const paint = p.paint==='fill' ? `fill="${col}" stroke="none"` : `fill="none" stroke="${col}" stroke-width="${sw}"`;
+      const geo = Object.entries(p.attrs).map(([k,v])=>`${k}="${v}"`).join(' ');
+      const edit = editor ? ` data-p="${i}" style="cursor:pointer;pointer-events:all${sel!=null&&sel!==i?';opacity:.24':''}"` : '';
+      return `<${p.tag} ${geo} ${paint}${edit}/>`;
+    }).join('');
+  } else {                                  // legacy single-group icons imported before per-part colour
+    const gAttrs = c.mode==='filled' ? `fill="${ink}" stroke="none"` : `fill="none" stroke="${ink}" stroke-width="${sw}"`;
+    body = `<g ${gAttrs} stroke-linecap="round" stroke-linejoin="round">${c.inner}</g>`;
+  }
+  const dots = (c.dots||[]).map(d=>`<circle cx="${d.x}" cy="${d.y}" r="${d.r||DOT_R}" fill="${acc}"${editor?' style="pointer-events:none"':''}/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="${size}" height="${size}" fill="none" stroke="${ink}" stroke-width="${+W.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">`
-    + `<g transform="translate(${c.tx} ${c.ty}) scale(${c.s})" ${gAttrs} stroke-linecap="round" stroke-linejoin="round">${c.inner}</g>`
+    + `<g transform="translate(${c.tx} ${c.ty}) scale(${c.s})" stroke-linecap="round" stroke-linejoin="round">${body}</g>`
     + dots + `</svg>`;
 }
 
@@ -844,7 +894,11 @@ async function impSearch(){
   }catch(e){
     IMP.busy=false;
     if(e.message==='NOPROXY'){ impRenderBody(); return; }
-    impBody().innerHTML=`<div class="imp-note err">${e.message}<br><br>If this is a network error, the page may need to be served over http rather than opened from disk.</div>`;
+    const notes={
+      MIXED:`<strong>Flaticon can't run on the hosted page.</strong><br>This page is served over <code>https</code>, and browsers block an <code>https</code> page from calling an <code>http://localhost</code> proxy (mixed content). Flaticon needs that local proxy plus a private API key, so it only works when you run the app locally with <code>node flaticon-proxy.js</code>.<br><br><strong>Use Iconify instead</strong> — 200,000+ open-licensed icons, no proxy, no key — or paste SVG markup directly. Both give you the full recolour editor.`,
+      UNREACHABLE:`<strong>Couldn't reach the proxy at <code>${IMP.proxy}</code>.</strong><br>Start it with <code>node flaticon-proxy.js</code> (it needs <code>FLATICON_API_KEY</code> set), or clear the proxy URL. Iconify and Paste SVG work with no setup.`
+    };
+    impBody().innerHTML=`<div class="imp-note ${e.message in notes?'warn':'err'}">${notes[e.message]||e.message}</div>`;
     return;
   }
   IMP.busy=false; impRenderBody();
@@ -852,6 +906,7 @@ async function impSearch(){
 function doConform(svgText, meta){
   try{ IMP.conf = conform(svgText, {margin:2}); IMP.conf.meta=meta; }
   catch(e){ $('#impPrev').innerHTML=`<div class="imp-note err">${e.message}</div>`; $('#impAdd').disabled=true; return; }
+  IMP.selPart=null; IMP.dotMode=false;   // reset the recolour editor for the new artwork
   impRenderPrev();
 }
 function impRenderPrev(){
@@ -859,13 +914,36 @@ function impRenderPrev(){
   const {score,why}=styleScore(c);
   const col = score>=75?'#2F8B4E':score>=50?'#C98A22':'#C4504D';
   const slug=(c.meta.label||'icon').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const editable = !!c.parts, dotMode = !!IMP.dotMode;
+  const sp = editable && !dotMode ? IMP.selPart : null;
+  const role = (editable && IMP.selPart!=null) ? c.parts[IMP.selPart].role : null;
+  const isHex = typeof role==='string' && role[0]==='#';
+  const nInk = editable ? c.parts.filter(p=>p.role==='ink').length : 0;
+  const nAcc = editable ? c.parts.filter(p=>p.role==='accent').length : 0;
+  const nCus = editable ? c.parts.filter(p=>typeof p.role==='string'&&p.role[0]==='#').length : 0;
   $('#impPrev').innerHTML=`
-    <div class="imp-stage" id="impStage">${rawSVG(c,{size:220,ink:'#000000',accent:'#FF6666'})}
-      ${c.dots.length?'':c.cands.map((p,i)=>`<div class="cand ${p.rec?'rec':''}" data-c="${i}" style="left:${p.x/96*100}%;top:${p.y/96*100}%" title="${p.why}"></div>`).join('')}
+    <div class="imp-stage" id="impStage">${rawSVG(c,{size:220,ink:'#000000',accent:'#FF6666',editor:true,sel:sp})}
+      ${dotMode && !c.dots.length ? c.cands.map((p,i)=>`<div class="cand ${p.rec?'rec':''}" data-c="${i}" style="left:${p.x/96*100}%;top:${p.y/96*100}%" title="${p.why}"></div>`).join('') : ''}
     </div>
-    <p style="font-size:11.5px;color:var(--ink-3);text-align:center;margin:0 0 6px">
-      ${c.dots.length?'Accent placed. <button id="impClrDot" style="color:var(--accent);font-weight:600;text-decoration:underline">reset</button>'
-        :'Click a marker to place the accent dot, or click anywhere on the icon'}</p>
+    ${editable?`
+    <div class="recolor">
+      <div class="rc-head">
+        <span>${c.parts.length} part${c.parts.length>1?'s':''} · <b style="color:var(--ink-2)">${nInk}</b> ink${nAcc?` · <b style="color:var(--accent)">${nAcc}</b> accent`:''}${nCus?` · ${nCus} custom`:''}</span>
+        <button class="rc-mode ${dotMode?'on':''}" id="impDotToggle" title="Add a separate accent dot to the icon">＋ accent dot</button>
+      </div>
+      ${dotMode
+        ? `<p class="rc-hint">${c.dots.length?'Accent dot placed. <button id="impClrDot" class="rc-link">remove it</button>':'Click a marker, or anywhere on the icon, to drop an accent dot.'}</p>`
+        : IMP.selPart!=null
+          ? `<div class="rc-ctrl">
+               <span class="rc-lbl">Part ${IMP.selPart+1}</span>
+               <button class="sw ink ${role==='ink'?'on':''}" data-role="ink" title="Ink — follows text colour"></button>
+               <button class="sw acc ${role==='accent'?'on':''}" data-role="accent" title="Accent — your brand colour"></button>
+               <label class="sw cus ${isHex?'on':''}" title="Custom colour" style="${isHex?`background:${role}`:''}">
+                 <input type="color" id="impPartColor" value="${isHex?role:'#FF6666'}"></label>
+               <button class="rc-link" id="impApplyAll" title="Give every part this colour">apply to all</button>
+             </div>`
+          : `<p class="rc-hint">Click any part of the icon above to recolour it. <b>Ink</b> follows the UI text colour; <b>Accent</b> is your brand colour.</p>`}
+    </div>`:''}
     <div class="score"><b style="color:${col}">${score}</b><span style="font-size:11px;color:var(--ink-3)">/100 style match</span>
       <span class="bar"><i style="width:${score}%;background:${col}"></i></span></div>
     <ul class="why">${why.map(([ok,t,txt])=>`<li class="${ok?'y':''}"><b>${t}</b><span>${txt}</span></li>`).join('')}</ul>
@@ -873,19 +951,27 @@ function impRenderPrev(){
     <div class="fld"><label>Category</label><select id="impCat">${[...new Set(ICONS.map(i=>i.cat))].sort().map(x=>`<option>${x}</option>`).join('')}</select></div>
     <div class="fld"><label>Tags</label><input type="text" id="impTags" value="${(c.meta.label||'').replace(/[-_]/g,' ')} ${c.meta.set||''}"></div>
     <div class="fld"><label>Fit margin — ${c.margin}px</label><input type="range" id="impMargin" min="0" max="10" step="1" value="${c.margin}"></div>
-    ${c.meta.src==='flaticon'?`<div class="imp-note err" style="font-size:11.5px">Flaticon source${c.meta.credit?' by '+c.meta.credit:''} — attribution may be required wherever this ships.</div>`:''}
-    ${c.mode==='filled'?`<div class="imp-note warn" style="font-size:11.5px">This came in filled, so it will be added as a solid shape. The weight slider will not affect it.</div>`:''}`;
+    ${c.meta.src==='flaticon'?`<div class="imp-note err" style="font-size:11.5px">Flaticon source${c.meta.credit?' by '+c.meta.credit:''} — attribution may be required wherever this ships.</div>`:''}`;
   const stage=$('#impStage');
   stage.onclick=e=>{
-    const m=e.target.closest('.cand');
-    const rect=stage.getBoundingClientRect();
-    let x,y;
-    if(m){ const p=c.cands[+m.dataset.c]; x=p.x; y=p.y; }
-    else { x=(e.clientX-rect.left)/rect.width*96; y=(e.clientY-rect.top)/rect.height*96; }
-    c.dots=[{x:+x.toFixed(2), y:+y.toFixed(2), r:DOT_R}];
+    if(dotMode){
+      const m=e.target.closest('.cand'); const rect=stage.getBoundingClientRect();
+      let x,y;
+      if(m){ const p=c.cands[+m.dataset.c]; x=p.x; y=p.y; }
+      else { x=(e.clientX-rect.left)/rect.width*96; y=(e.clientY-rect.top)/rect.height*96; }
+      c.dots=[{x:+x.toFixed(2), y:+y.toFixed(2), r:DOT_R}]; impRenderPrev(); return;
+    }
+    if(!editable) return;
+    const el=e.target.closest('[data-p]');
+    IMP.selPart = el ? +el.getAttribute('data-p') : null;   // click empty space to deselect
     impRenderPrev();
   };
+  const dt=$('#impDotToggle'); if(dt) dt.onclick=()=>{ IMP.dotMode=!IMP.dotMode; IMP.selPart=null; impRenderPrev(); };
   const clr=$('#impClrDot'); if(clr) clr.onclick=e=>{ e.stopPropagation(); c.dots=[]; impRenderPrev(); };
+  $('#impPrev').querySelectorAll('.sw[data-role]').forEach(b=>b.onclick=()=>{
+    c.parts[IMP.selPart].role=b.dataset.role; impRenderPrev(); });
+  const pc=$('#impPartColor'); if(pc){ pc.oninput=e=>{ c.parts[IMP.selPart].role=e.target.value; impRenderPrev(); }; }
+  const aa=$('#impApplyAll'); if(aa) aa.onclick=()=>{ const r=c.parts[IMP.selPart].role; c.parts.forEach(p=>p.role=r); impRenderPrev(); };
   $('#impMargin').oninput=e=>{ toast('Re-fetch to change margin'); };
   $('#impAdd').disabled=false;
 }
@@ -902,7 +988,7 @@ $('#impAdd').onclick=()=>{
   let slug=($('#impName').value||'icon').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   if(ICONS.some(i=>i.slug===slug)){ let n=2; while(ICONS.some(i=>i.slug===slug+'-'+n)) n++; slug=slug+'-'+n; }
   const ic={slug, cat:$('#impCat').value, tags:$('#impTags').value.trim(), minW:1,
-            raw:{inner:c.inner,s:c.s,tx:c.tx,ty:c.ty,mode:c.mode}, dots:c.dots,
+            raw:{parts:c.parts,s:c.s,tx:c.tx,ty:c.ty,mode:c.mode}, dots:c.dots,
             imported:true, origin:c.meta.src, originId:c.meta.id||''};
   ICONS.push(ic); saveImports(); renderCats(); renderGrid();
   toast('Added '+slug); IMP.conf=null; $('#impAdd').disabled=true;

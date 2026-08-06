@@ -88,6 +88,14 @@ Commerce & Retail (25) · Status & Markers (19) · Analytics (17) · Finance (13
 
 ## Changelog
 
+### 2026-08-06 — per-part colour editor in Create icon
+
+The **Create icon** panel now lets you recolour imported artwork part by part. After conforming an SVG (Iconify, Paste SVG, or URL), click any shape in the preview and assign it **Ink** (follows text colour), **Accent** (the brand token), or a **custom hex** — with *apply to all* and the existing accent-dot as a toggle. Colour roles persist into the grid, detail view, and every export (SVG, JSX, usage).
+
+Under the hood: `conform()` now keeps each shape as an addressable part (`raw.parts[] = {tag, attrs, paint, role}`) instead of flattening to one `raw.inner` string, baking nested-group transforms into each part so geometry never shifts. `rawSVG()` renders per part and still reads legacy `raw.inner` icons. Parsing moved from `DOMParser('image/svg+xml')` + `importNode` to an HTML-context `innerHTML` parse — the old path produced SVG nodes some engines never lay out, so `getBBox()` read 0 and imports failed with *"could not measure"*.
+
+Flaticon now fails gracefully: on the hosted HTTPS page it explains that a `localhost` proxy is blocked by mixed-content rules and points you to Iconify / Paste SVG, instead of surfacing a raw fetch error. All of this is app-only (`icon-library.html`); it does not touch `data/icons.json` or the shipped 155.
+
 ### 2026-07-29 — `realtime-clock` replaced
 
 Redrawn version supplied as `realtime clock.svg` (internally named *historical data*): circle, four tick marks, centre dot, and a check mark.
