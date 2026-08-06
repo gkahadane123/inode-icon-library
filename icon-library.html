@@ -190,6 +190,24 @@ textarea.imp-ta:focus{border-color:var(--ink)}
 .rc-link#impApplyAll:hover{border-color:var(--ink-3)}
 body[data-bg=dark] .recolor,body[data-bg=dark] .rc-mode{background:#22242C;border-color:#33363F}
 body[data-bg=dark] .sw.ink{background:#C8CAD2}
+/* ---- upload + publish ---- */
+.dropzone{border:2px dashed var(--line);border-radius:12px;padding:30px 18px;text-align:center;cursor:pointer;
+  transition:border-color .14s,background .14s;background:var(--bg)}
+.dropzone:hover,.dropzone:focus-visible{border-color:var(--ink-3);outline:none}
+.dropzone.on{border-color:var(--accent);background:rgba(255,101,98,.06)}
+.dz-ico{font-size:26px;line-height:1;color:var(--ink-3);margin-bottom:8px}
+.dz-main{margin:0 0 4px;font-size:13.5px;color:var(--ink-2)}
+.dz-sub{margin:0;font-size:11.5px;color:var(--ink-3)}
+.up-list{list-style:none;margin:10px 0 0;padding:0;font-size:12px;line-height:1.7;max-height:180px;overflow:auto}
+.up-list li{color:#8C3B39}
+.up-list li.y{color:var(--ink-2)}
+.up-list code{font:11px/1 var(--mono);background:rgba(0,0,0,.06);padding:1px 4px;border-radius:3px}
+.pub{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pub-hd{font-size:12px;color:var(--ink-3);margin-bottom:9px}
+.pub-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pub-row .btn{flex:0 0 auto}
+.pub-row .rc-link{margin-left:auto}
+body[data-bg=dark] .dropzone{background:#1B1D24;border-color:#33363F}
 .score{display:flex;align-items:center;gap:10px;margin:12px 0 8px}
 .score b{font-size:24px;font-weight:680;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .score .bar{flex:1;height:5px;border-radius:3px;background:var(--line-2);overflow:hidden}
@@ -357,6 +375,7 @@ body.sel .card[data-on=1]{border-color:var(--ink);box-shadow:0 0 0 2px rgba(77,7
     <div class="imp-hd">
       <h2>Create icon</h2>
       <div class="imp-src" id="impSrc">
+        <button data-s="upload">Upload files</button>
         <button data-s="iconify" aria-pressed="true">Iconify</button>
         <button data-s="flaticon">Flaticon</button>
         <button data-s="paste">Paste SVG</button>
@@ -636,16 +655,76 @@ addEventListener('keydown', e=>{
    filled icon - that is a redraw, and the score says so.
    ============================================================ */
 const DOT_R = 7.5;            // library median accent radius (5x the stroke)
-const IMP = {src:'iconify', q:'', results:[], selIdx:-1, conf:null, busy:false,
+const IMP = {src:'iconify', q:'', results:[], selIdx:-1, conf:null, busy:false, selPart:null, dotMode:false,
              proxy: (()=>{try{return localStorage.getItem('iconlib.proxy')||''}catch(e){return ''}})()};
-const IMPORTS = (()=>{ try{ return JSON.parse(localStorage.getItem('iconlib.imports')||'[]'); }catch(e){ return []; } })();
-if(IMPORTS.length){ IMPORTS.forEach(i=>ICONS.push(i)); }
 
+/* ---------- imported-icon store ----------
+   Two layers stack on top of the 155 baked into this file:
+     • overlay  — data/imported.json in the repo; the LIVE app fetches it on load,
+                  so anything published there shows up for every visitor.
+     • local    — localStorage on this browser; unpublished uploads, offline-first.
+   addIcon() dedupes by slug so the same icon never lands twice.                     */
+function addIcon(ic){
+  const i = ICONS.findIndex(x=>x.slug===ic.slug);
+  if(i>=0) ICONS[i]=ic; else ICONS.push(ic);
+}
+const IMPORTS = (()=>{ try{ return JSON.parse(localStorage.getItem('iconlib.imports')||'[]'); }catch(e){ return []; } })();
+if(IMPORTS.length){ IMPORTS.forEach(addIcon); }
+
+async function loadOverlay(){
+  try{
+    const r = await fetch('data/imported.json', {cache:'no-store'});
+    if(!r.ok) return;
+    const list = await r.json();
+    if(Array.isArray(list)){
+      list.forEach(ic=>addIcon({...ic, imported:true, published:true}));
+      renderCats(); renderGrid();
+    }
+  }catch(e){ /* offline or file:// — localStorage still applies */ }
+}
 function saveImports(){
-  try{ localStorage.setItem('iconlib.imports', JSON.stringify(ICONS.filter(i=>i.imported))); }
+  try{ localStorage.setItem('iconlib.imports', JSON.stringify(ICONS.filter(i=>i.imported && !i.published))); }
   catch(e){ toast('Could not save locally - export the JSON instead'); }
 }
 function setProxy(v){ IMP.proxy=v.replace(/\/$/,''); try{localStorage.setItem('iconlib.proxy',IMP.proxy)}catch(e){} }
+
+/* ---------- publish-to-live (optional, token-gated) ---------- */
+const GH = {
+  get token(){ try{return localStorage.getItem('iconlib.ghtoken')||''}catch(e){return ''} },
+  set token(v){ try{ v?localStorage.setItem('iconlib.ghtoken',v):localStorage.removeItem('iconlib.ghtoken'); }catch(e){} },
+  repo(){
+    // derive owner/repo from a *.github.io/<repo>/ URL; fall back to the known repo
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    if(m && seg) return {owner:m[1], repo:seg};
+    return {owner:'gkahadane123', repo:'inode-icon-library'};
+  }
+};
+// icons that live in the overlay file (everything the user has imported here)
+const overlayPayload = ()=> ICONS.filter(i=>i.imported).map(({published, ...ic})=>ic);
+async function publishToLive(){
+  const mine = ICONS.filter(i=>i.imported);
+  if(!mine.length){ toast('Nothing to publish yet'); return; }
+  const token = GH.token;
+  if(!token){ toast('Set a GitHub token first, or use Export'); return {needToken:true}; }
+  const {owner,repo} = GH.repo();
+  const path='data/imported.json', api=`https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+  const hdr={Authorization:`Bearer ${token}`, Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'};
+  try{
+    let sha;
+    const cur = await fetch(`${api}?ref=main`, {headers:hdr, cache:'no-store'});
+    if(cur.ok) sha = (await cur.json()).sha;
+    else if(cur.status!==404) throw new Error('GitHub says '+cur.status+' — check the token has Contents write on '+owner+'/'+repo);
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(overlayPayload(),null,2))));
+    const put = await fetch(api, {method:'PUT', headers:hdr, body:JSON.stringify({
+      message:`icons: publish ${mine.length} imported icon${mine.length>1?'s':''} to live overlay`,
+      content, sha, branch:'main'})});
+    if(!put.ok){ const t=await put.text(); throw new Error('Publish failed ('+put.status+'): '+t.slice(0,160)); }
+    ICONS.forEach(i=>{ if(i.imported) i.published=true; });
+    saveImports(); renderGrid();
+    return {ok:true, n:mine.length};
+  }catch(e){ return {error:e.message}; }
+}
 
 /* ---------- sources ---------- */
 async function srcIconifySearch(q){
@@ -814,8 +893,91 @@ function impSetSrc(s){
   } else bar.style.display='none';
   impRenderBody();
 }
+function publishBlock(){
+  const mine=ICONS.filter(i=>i.imported), unpub=mine.filter(i=>!i.published).length, hasTok=!!GH.token;
+  return `<div class="pub">
+    <div class="pub-hd"><span><strong>${mine.length}</strong> imported icon${mine.length===1?'':'s'}${
+      mine.length? (unpub?` · <span style="color:var(--accent);font-weight:600">${unpub} not yet live</span>`:' · all live ✓') : ''}</span></div>
+    <div class="pub-row">
+      <button class="btn pri" id="pubGo" ${mine.length?'':'disabled'}>Publish to live app</button>
+      <button class="btn" id="pubExport" ${mine.length?'':'disabled'}>Export bundle</button>
+      <button class="rc-link" id="pubCfg">${hasTok?'GitHub token set ✓':'set GitHub token'}</button>
+    </div>
+    <div id="pubCfgBox" ${hasTok?'hidden':(mine.length?'':'hidden')}>
+      <div class="fld"><label>GitHub token — fine-grained, Contents: write on this repo</label>
+        <input type="password" id="pubTok" placeholder="github_pat_… (stored only in this browser)" autocomplete="off"></div>
+      <div class="pub-row"><button class="btn pri" id="pubTokSave">Save token</button>${hasTok?'<button class="btn" id="pubTokClear">Remove token</button>':''}</div>
+      <div class="imp-note warn" style="font-size:11px;margin:10px 0 0">This lets your browser commit uploads to <code>data/imported.json</code>, which the live app reads on load. The token stays in this browser only — never in the code or the repo. No token? Use <strong>Export bundle</strong> and hand it over to publish.</div>
+    </div>
+  </div>`;
+}
+function wirePublish(){
+  const go=$('#pubGo'); if(go) go.onclick=async()=>{
+    if(!GH.token){ const box=$('#pubCfgBox'); if(box) box.hidden=false; toast('Set a GitHub token to publish, or use Export'); return; }
+    go.disabled=true; const label=go.textContent; go.textContent='Publishing…';
+    const r=await publishToLive();
+    if(r&&r.ok){ toast(`Published ${r.n} — live in ~1 min`); impRenderBody(); return; }
+    go.disabled=false; go.textContent=label;
+    if(r&&r.error){ const s=$('#upSummary'); if(s) s.innerHTML=`<div class="imp-note err">${r.error}</div>`; else toast(r.error); }
+  };
+  const ex=$('#pubExport'); if(ex) ex.onclick=()=>$('#dlImports').click();
+  const cfg=$('#pubCfg'); if(cfg) cfg.onclick=()=>{ const box=$('#pubCfgBox'); if(box) box.hidden=!box.hidden; };
+  const sv=$('#pubTokSave'); if(sv) sv.onclick=()=>{ const v=$('#pubTok').value.trim(); if(!v) return toast('Paste a token first'); GH.token=v; toast('Token saved in this browser'); impRenderBody(); };
+  const cl=$('#pubTokClear'); if(cl) cl.onclick=()=>{ GH.token=''; toast('Token removed'); impRenderBody(); };
+}
+async function impUploadFiles(files, cat){
+  files = Array.from(files).filter(f=>/\.svg$/i.test(f.name) || (f.type||'').includes('svg'));
+  if(!files.length){ toast('Drop .svg files'); return; }
+  if(files.length===1){   // single file → open the colour editor
+    let text=''; try{ text=await files[0].text(); }catch(e){ toast('Could not read file'); return; }
+    doConform(text, {label:files[0].name.replace(/\.svg$/i,''), set:'upload', src:'upload'});
+    return;
+  }
+  const results=[];
+  for(const f of files){
+    try{
+      const text=await f.text();
+      const c=conform(text,{margin:2});
+      let slug=(f.name.replace(/\.svg$/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))||'icon';
+      if(ICONS.some(i=>i.slug===slug)){ let n=2; while(ICONS.some(i=>i.slug===slug+'-'+n)) n++; slug=slug+'-'+n; }
+      addIcon({slug, cat, tags:f.name.replace(/\.svg$/i,'').replace(/[-_]/g,' ').trim(), minW:1,
+        raw:{parts:c.parts,s:c.s,tx:c.tx,ty:c.ty,mode:c.mode}, dots:[], imported:true, origin:'upload'});
+      results.push({name:f.name, slug, ok:true});
+    }catch(e){ results.push({name:f.name, ok:false, err:e.message}); }
+  }
+  saveImports(); renderCats(); renderGrid();
+  const ok=results.filter(r=>r.ok).length;
+  IMP.upSummary=`<div class="imp-note ${ok?'info':'err'}"><strong>${ok} added</strong>${results.length-ok?`, ${results.length-ok} skipped`:''} — saved on this browser. Publish below to push them live.</div>`
+    + `<ul class="up-list">`+results.map(r=>`<li class="${r.ok?'y':'n'}">${r.ok?'✓':'✕'} ${r.name}${r.ok?` → <code>${r.slug}</code>`:` — ${r.err}`}</li>`).join('')+`</ul>`;
+  if(ok) toast('Added '+ok+' icon'+(ok>1?'s':''));
+  impRenderBody();   // refresh publish counts (summary persists via IMP.upSummary)
+}
 function impRenderBody(){
   const b=impBody();
+  if(IMP.src==='upload'){
+    const cats=[...new Set(ICONS.map(i=>i.cat))].sort();
+    b.innerHTML=`<div class="imp-note info">Add your own <strong>.svg</strong> files. They auto-conform to the 96 grid and 3px stroke, save on this browser instantly (offline too), and can be pushed to the live app for everyone below. A single file opens the colour editor; several at once are added as a batch.</div>
+      <div class="fld"><label>Category for this batch</label><select id="upCat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
+      <div class="dropzone" id="upDrop" tabindex="0">
+        <div class="dz-ico" aria-hidden="true">↑</div>
+        <p class="dz-main"><strong>Drop SVG files here</strong> or <button type="button" class="rc-link" id="upPick">browse your computer</button></p>
+        <p class="dz-sub">Multiple files welcome · one file opens the colour editor</p>
+        <input type="file" id="upFile" accept=".svg,image/svg+xml" multiple hidden>
+      </div>
+      <div id="upSummary">${IMP.upSummary||''}</div>
+      ${publishBlock()}`;
+    const cat=()=>$('#upCat').value;
+    const dz=$('#upDrop'), fi=$('#upFile');
+    $('#upPick').onclick=()=>fi.click();
+    dz.onclick=e=>{ if(e.target.closest('#upPick')) return; fi.click(); };
+    dz.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fi.click(); } };
+    fi.onchange=()=>{ if(fi.files.length) impUploadFiles(fi.files, cat()); };
+    ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.add('on'); }));
+    ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); if(ev==='dragleave'&&dz.contains(e.relatedTarget))return; dz.classList.remove('on'); }));
+    dz.addEventListener('drop',e=>{ const dt=e.dataTransfer; if(dt&&dt.files.length) impUploadFiles(dt.files, cat()); });
+    wirePublish();
+    return;
+  }
   if(IMP.src==='paste'){
     b.innerHTML=`<div class="imp-note info">Paste SVG markup. Works with anything you can copy from a design tool or "view source" on an icon.</div>
       <textarea class="imp-ta" id="impPaste" placeholder="&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;…&lt;/svg&gt;"></textarea>
@@ -975,7 +1137,7 @@ function impRenderPrev(){
   $('#impMargin').oninput=e=>{ toast('Re-fetch to change margin'); };
   $('#impAdd').disabled=false;
 }
-$('#openImp').onclick=()=>{ $('#imp').classList.add('on'); $('#impScrim').classList.add('on'); impSetSrc(IMP.src); };
+$('#openImp').onclick=()=>{ IMP.upSummary=''; $('#imp').classList.add('on'); $('#impScrim').classList.add('on'); impSetSrc(IMP.src); };
 function impClose(){ $('#imp').classList.remove('on'); $('#impScrim').classList.remove('on'); }
 $('#impClose').onclick=impClose; $('#impScrim').onclick=impClose;
 $('#impSrc').onclick=e=>{ const b=e.target.closest('button'); if(b) impSetSrc(b.dataset.s); };
@@ -1074,6 +1236,7 @@ $('#grid').onclick = e=>{
 const _renderGrid = renderGrid;
 renderGrid = function(){ _renderGrid(); if(state.selMode) selSync(); };
 renderCats(); renderGrid();
+loadOverlay();   // pull any icons published to the live app for every visitor
 </script>
 </body>
 </html>

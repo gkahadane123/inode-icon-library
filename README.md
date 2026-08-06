@@ -88,6 +88,17 @@ Commerce & Retail (25) · Status & Markers (19) · Analytics (17) · Finance (13
 
 ## Changelog
 
+### 2026-08-06 — upload files + publish to the live app
+
+**Create icon** gained an **Upload files** tab: drag in (or pick) one or many `.svg` files and they auto-conform to the 96 grid / 3px stroke and are added instantly. A single file opens the per-part colour editor; a batch is added straight away with a per-file result list. Everything saves to this browser's `localStorage` first, so it works offline.
+
+**Publishing to the live app.** A static GitHub Pages site can't write to itself, so imported icons now live in a runtime **overlay**: `data/imported.json` in the repo, which the app fetches on load and merges on top of the 155 baked-in icons. Anything in that file shows up for every visitor with no rebuild. Two ways to fill it:
+
+- **Auto** — paste a fine-grained GitHub token (Contents: write on this repo) into the Upload tab once; it's stored only in your browser (never in the code) and the *Publish to live app* button commits `data/imported.json` via the GitHub API. Live in ~1 min.
+- **Manual** — *Export bundle* downloads the JSON; hand it over and it gets committed for you.
+
+Imported icons use the `raw` model (`raw.parts[]`), kept entirely separate from `data/icons.json` (still the source of truth for the shipped 155). `build.js` and `verify.js` are untouched. `data/imported.json` starts as `[]`.
+
 ### 2026-08-06 — per-part colour editor in Create icon
 
 The **Create icon** panel now lets you recolour imported artwork part by part. After conforming an SVG (Iconify, Paste SVG, or URL), click any shape in the preview and assign it **Ink** (follows text colour), **Accent** (the brand token), or a **custom hex** — with *apply to all* and the existing accent-dot as a toggle. Colour roles persist into the grid, detail view, and every export (SVG, JSX, usage).
